@@ -70,5 +70,41 @@
     "name": "Ключ от щитка",
     "description": "Треугольный металлический ключ от распределительного электрощитка.",
     "icon": "res://assets/ui/icon_panel_key.png"
+  },
+  "item_toy_clock": {
+    "id": "item_toy_clock",
+    "name": "Игрушечные часы",
+    "description": "Старые круглые деревянные часы без стрелок. Символ головы.",
+    "icon": "res://assets/ui/icon_toy_clock.png"
+  },
+  "item_toy_butterfly": {
+    "id": "item_toy_butterfly",
+    "name": "Деревянная бабочка",
+    "description": "Детская раскрашенная бабочка на верёвочке с раскрытыми крыльями.",
+    "icon": "res://assets/ui/icon_toy_butterfly.png"
+  },
+  "item_toy_drum": {
+    "id": "item_toy_drum",
+    "name": "Детский барабан",
+    "description": "Потрёпанный маленький барабан в приглушённых тонах.",
+    "icon": "res://assets/ui/icon_toy_drum.png"
+  },
+  "item_toy_house": {
+    "id": "item_toy_house",
+    "name": "Керамический домик",
+    "description": "Хрупкий раскрашенный домик-копилка с красной крышей. Внутри что-то булькает и звенит.",
+    "icon": "res://assets/ui/icon_toy_house.png"
+  },
+  "item_toy_sticks": {
+    "id": "item_toy_sticks",
+    "name": "Барабанные палочки",
+    "description": "Две деревянные барабанные палочки, перевязанные бечёвкой.",
+    "icon": "res://assets/ui/icon_toy_sticks.png"
+  },
+  "item_apartment_latch_key": {
+    "id": "item_apartment_latch_key",
+    "name": "Ключ от дверного засова",
+    "description": "Маленький латунный ключ, выпавший из разбитого домика. На кончике след красной краски.",
+    "icon": "res://assets/ui/icon_apartment_latch_key.png"
   }
 }

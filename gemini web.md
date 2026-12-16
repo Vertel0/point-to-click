@@ -79,3 +79,24 @@
    - ПКМ по слоту инвентаря (осмотр `item_receipt` и др.).
    - Появление карточки в бардачке `Loc5_Car2` и проигрывание всех трёх новых кат-сцен.
 3. При желании использовать спрайты из `assets/objects/prop_library/` для попапов крупного плана, не заменяя `16×16` прозрачные зоны на стенах.
+
+---
+
+## 5. Реализация PR `feat/kids-room-puzzle-spec` — загадка детской комнаты (`Loc2_KidsRoom.tscn`)
+
+Ветка `origin/feat/kids-room-puzzle-spec` смерджена в `main`, а ТЗ `docs/KIDS_ROOM_PUZZLE_SPEC.md` реализовано целиком:
+
+- **Новые фоны (`1920×1080` PNG):**
+  - `assets/backgrounds/bg_loc2_kidsroom_floor.png` — полумрак детской, низкая тумбочка с 5 кругами под игрушки, прерывистые меловые чёрточки на полу и листок на столике.
+  - `assets/backgrounds/bg_loc2_kidsroom_solved.png` — строгий img2img от `bg_loc2_kidsroom_floor.png`: 4 игрушки на тумбочке (`1, 2, 3, 5`), разбившийся керамический домик на полу, лужа красной краски, латунный ключ и чёткий меловой контур лежащего тела.
+- **Новые спрайты (`assets/objects/` + парные `*_hover.png`) и иконки (`assets/ui/`):**
+  - `obj_toy_clock.png`, `obj_toy_butterfly.png`, `obj_toy_drum.png`, `obj_toy_house.png`, `obj_toy_sticks.png`, `obj_loc2_latch_key_floor.png`, `obj_loc2_rhyme_note.png` (+ 7 `*_hover.png`).
+  - `icon_toy_clock.png`, `icon_toy_butterfly.png`, `icon_toy_drum.png`, `icon_toy_house.png`, `icon_toy_sticks.png`, `icon_apartment_latch_key.png`.
+- **Новое аудио (`assets/audio/`):**
+  - 3 SFX: `sfx_toy_pickup.wav`, `sfx_toy_place.wav`, `sfx_toy_fall_shatter.wav`.
+  - 7 русских реплик VO (`vo_loc2_toy_01..05.wav`, `vo_loc2_toy_wrong.wav`, `vo_loc2_alex_outline.wav`) + 100% синхронные записи в `data/subtitles.json` (всего 42 реплики).
+- **Сцены, скрипты и тесты:**
+  - `data/items.json` — добавлены 6 новых предметов (всего 18).
+  - `scenes/locations/Loc2_KidsRoom.tscn` + `scripts/locations/Loc2_KidsRoom.gd` — 5 слотов на тумбочке, промежуточные тени на полу, считалочка Лизы в `BoxInspectPopup`, проверка порядка, мигание света и разбивание домика, подбор `item_apartment_latch_key`, возврат в квартиру.
+  - `scenes/locations/Loc2_Home.tscn` + `scripts/locations/Loc2_Home.gd` — поэтапный спавн 5 игрушек после прочтения записки Анны, вход в детскую через дверной проём на `Wall_W`, требование `loc2_kidsroom_solved` + `item_apartment_latch_key` на выходной двери.
+  - `tests/E2EPlaythroughTest.gd` и `tests/VisualPlaythrough.gd` — обновлены под полный проход 5 игрушек и детской комнаты, а также таймауты 15/16-кадровых кат-сцен.

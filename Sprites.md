@@ -221,3 +221,9 @@
 
 ### 5. Библиотека отдельных пропсов (`assets/objects/prop_library/` — 44 файла)
 - Дополнительные изолированные спрайты предметов и ящиков (открытые/закрытые состояния) с Google Drive для опционального использования в попапах крупного плана. Все 53 прозрачных `16×16` хотспота в корне `assets/objects/` сохранены без изменений.
+
+### 6. Загадка детской комнаты (`Loc2_KidsRoom.tscn`, PR `feat/kids-room-puzzle-spec`)
+- `assets/backgrounds/bg_loc2_kidsroom_floor.png` (1920×1080) — детская комната с пустой тумбочкой (5 мест) и прерывистыми меловыми чёрточками на полу.
+- `assets/backgrounds/bg_loc2_kidsroom_solved.png` (1920×1080, img2img) — 4 игрушки на тумбочке, разбитый красный домик, красная краска, латунный ключ и чёткий меловой силуэт тела на полу.
+- `assets/objects/obj_toy_{clock,butterfly,drum,house,sticks}.png`, `obj_loc2_latch_key_floor.png`, `obj_loc2_rhyme_note.png` (+ парные `*_hover.png`).
+- `assets/ui/icon_toy_{clock,butterfly,drum,house,sticks}.png`, `icon_apartment_latch_key.png` (256×256 RGBA PNG).

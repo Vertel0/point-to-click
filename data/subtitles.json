@@ -278,5 +278,47 @@
     "duration": 2.0,
     "bus": "VO_Clean",
     "file": "res://assets/audio/vo/vo_end_good_liza_01.wav"
+  },
+  "vo_loc2_toy_01": {
+    "speaker": "Голос",
+    "text": "Найди круглые часы. Без стрелок.",
+    "bus": "VO_Doctor_Muffled",
+    "color": "#DCE8F5"
+  },
+  "vo_loc2_toy_02": {
+    "speaker": "Голос",
+    "text": "Теперь бабочку… она под самым потолком.",
+    "bus": "VO_Doctor_Muffled",
+    "color": "#DCE8F5"
+  },
+  "vo_loc2_toy_03": {
+    "speaker": "Голос",
+    "text": "Найди барабан. Слушай ритм.",
+    "bus": "VO_Doctor_Muffled",
+    "color": "#DCE8F5"
+  },
+  "vo_loc2_toy_04": {
+    "speaker": "Голос",
+    "text": "Маленький домик… он спрятан в прихожей.",
+    "bus": "VO_Doctor_Muffled",
+    "color": "#DCE8F5"
+  },
+  "vo_loc2_toy_05": {
+    "speaker": "Голос",
+    "text": "И палочки. Без них не сдвинуться.",
+    "bus": "VO_Doctor_Muffled",
+    "color": "#DCE8F5"
+  },
+  "vo_loc2_toy_wrong": {
+    "speaker": "Голос",
+    "text": "Нет… форма не сходится. Попробуй снова.",
+    "bus": "VO_Doctor_Muffled",
+    "color": "#DCE8F5"
+  },
+  "vo_loc2_alex_outline": {
+    "speaker": "Алексей",
+    "text": "Что это?.. Тени… как меловой контур на дороге… и эта красная краска…",
+    "bus": "VO_Clean",
+    "color": "#E6DFD3"
   }
 }

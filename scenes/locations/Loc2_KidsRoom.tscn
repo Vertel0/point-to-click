@@ -1,0 +1,156 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/core/LocationBase.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/locations/Loc2_KidsRoom.gd" id="2_kr"]
+[ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
+
+[node name="Loc2_KidsRoom" instance=ExtResource("1_base")]
+script = ExtResource("2_kr")
+location_id = "Loc2_KidsRoom"
+ambient_file = "amb_home_clock_drip.ogg"
+allowed_walls = Array[int]([0])
+start_wall = 0
+
+[node name="Shadow_1" type="TextureRect" parent="Walls/Wall_N"]
+visible = false
+modulate = Color(0, 0, 0, 0.55)
+layout_mode = 0
+offset_left = 570.0
+offset_top = 695.0
+offset_right = 710.0
+offset_bottom = 825.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shadow_2" type="TextureRect" parent="Walls/Wall_N"]
+visible = false
+modulate = Color(0, 0, 0, 0.55)
+layout_mode = 0
+offset_left = 680.0
+offset_top = 720.0
+offset_right = 835.0
+offset_bottom = 860.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shadow_3" type="TextureRect" parent="Walls/Wall_N"]
+visible = false
+modulate = Color(0, 0, 0, 0.55)
+layout_mode = 0
+offset_left = 785.0
+offset_top = 745.0
+offset_right = 925.0
+offset_bottom = 875.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shadow_4" type="TextureRect" parent="Walls/Wall_N"]
+visible = false
+modulate = Color(0, 0, 0, 0.55)
+layout_mode = 0
+offset_left = 885.0
+offset_top = 770.0
+offset_right = 1025.0
+offset_bottom = 905.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shadow_5" type="TextureRect" parent="Walls/Wall_N"]
+visible = false
+modulate = Color(0, 0, 0, 0.55)
+layout_mode = 0
+offset_left = 990.0
+offset_top = 805.0
+offset_right = 1140.0
+offset_bottom = 945.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot_1" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 720.0
+offset_top = 394.0
+offset_right = 824.0
+offset_bottom = 508.0
+script = ExtResource("3_hs")
+hotspot_id = "kr_slot_1"
+
+[node name="Slot_2" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 838.0
+offset_top = 426.0
+offset_right = 948.0
+offset_bottom = 538.0
+script = ExtResource("3_hs")
+hotspot_id = "kr_slot_2"
+
+[node name="Slot_3" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 948.0
+offset_top = 446.0
+offset_right = 1054.0
+offset_bottom = 556.0
+script = ExtResource("3_hs")
+hotspot_id = "kr_slot_3"
+
+[node name="Slot_4" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 1058.0
+offset_top = 470.0
+offset_right = 1164.0
+offset_bottom = 580.0
+script = ExtResource("3_hs")
+hotspot_id = "kr_slot_4"
+
+[node name="Slot_5" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 1166.0
+offset_top = 492.0
+offset_right = 1276.0
+offset_bottom = 600.0
+script = ExtResource("3_hs")
+hotspot_id = "kr_slot_5"
+
+[node name="obj_loc2_rhyme_note" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 1510.0
+offset_top = 600.0
+offset_right = 1665.0
+offset_bottom = 695.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc2_rhyme_note"
+sfx_on_click = "sfx_paper_rustle.wav"
+
+[node name="obj_loc2_latch_key_floor" type="TextureButton" parent="Walls/Wall_N"]
+visible = false
+layout_mode = 0
+offset_left = 1016.0
+offset_top = 810.0
+offset_right = 1112.0
+offset_bottom = 898.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc2_latch_key_floor"
+
+[node name="BtnBackHome" type="Button" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 36.0
+offset_right = 320.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 22
+text = "← Назад в квартиру"
+
+[node name="InputBlocker" type="ColorRect" parent="Walls/Wall_N"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)

@@ -150,14 +150,22 @@ func _run_e2e() -> void:
 	loc2.get_node("Popups/BoxInspectPopup/Panel/ItemImageButton").pressed.emit()  # paper rustle clue
 	await _close_box_popup(loc2)
 
-	loc2.set_wall(3)  # W
-	loc2.get_node("Walls/Wall_W/obj_card_butterfly").pressed.emit()
-	_assert(GameState.get_flag("card_3_found"), "Card 3 (Butterfly) found")
-	loc2.get_node("Walls/Wall_W/obj_box3_tin").pressed.emit()
-	_assert(GameState.get_flag("box3_seen"), "Box 3 opened (fake)")
-	await _close_box_popup(loc2)
+	# Sequential 5-toy hunt in Loc2_Home
+	loc2.set_wall(1)  # E -> Toy 1 (clock)
+	loc2.get_node("Walls/Wall_E/obj_toy_clock").pressed.emit()
+	_assert(InventoryManager.has_item("item_toy_clock"), "Picked up item_toy_clock (Toy 1)")
 
-	loc2.set_wall(2)  # S
+	loc2.set_wall(2)  # S -> Toy 2 (butterfly)
+	loc2.get_node("Walls/Wall_S/obj_toy_butterfly").pressed.emit()
+	_assert(InventoryManager.has_item("item_toy_butterfly") and GameState.get_flag("card_3_found"), "Picked up item_toy_butterfly (Toy 2 / Card 3)")
+
+	loc2.set_wall(0)  # N -> Toy 3 (drum)
+	loc2.get_node("Walls/Wall_N/obj_toy_drum").pressed.emit()
+	_assert(InventoryManager.has_item("item_toy_drum"), "Picked up item_toy_drum (Toy 3)")
+
+	loc2.set_wall(2)  # S -> Toy 4 (house) + backpack + answering + keybox
+	loc2.get_node("Walls/Wall_S/obj_toy_house").pressed.emit()
+	_assert(InventoryManager.has_item("item_toy_house"), "Picked up item_toy_house (Toy 4)")
 	loc2.get_node("Walls/Wall_S/obj_loc2_backpack").pressed.emit()
 	_assert(InventoryManager.has_item("item_pencil"), "Picked up item_pencil")
 	InventoryManager.select_item("item_pencil")
@@ -170,6 +178,42 @@ func _run_e2e() -> void:
 	await _enter_keypad(loc2, "2147")
 	loc2.get_node("Walls/Wall_S/obj_loc2_keybox").pressed.emit()
 	_assert(InventoryManager.has_item("item_car_keys"), "Picked up item_car_keys")
+
+	loc2.set_wall(1)  # E -> Toy 5 (sticks)
+	loc2.get_node("Walls/Wall_E/obj_toy_sticks").pressed.emit()
+	_assert(InventoryManager.has_item("item_toy_sticks"), "Picked up item_toy_sticks (Toy 5)")
+
+	loc2.set_wall(3)  # W -> Box 3 + enter Loc2_KidsRoom
+	loc2.get_node("Walls/Wall_W/obj_box3_tin").pressed.emit()
+	_assert(GameState.get_flag("box3_seen"), "Box 3 opened (fake)")
+	await _close_box_popup(loc2)
+	loc2.get_node("Walls/Wall_W/obj_loc2_kidsroom_door").pressed.emit()
+
+	# 3b. Loc2_KidsRoom shadow-outline puzzle
+	var kr := await _wait_for_scene("Loc2_KidsRoom")
+	if kr == null:
+		_finish()
+		return
+	kr.get_node("Walls/Wall_N/obj_loc2_rhyme_note").pressed.emit()
+	await _close_box_popup(kr)
+	var correct_toys := ["item_toy_clock", "item_toy_butterfly", "item_toy_drum", "item_toy_house", "item_toy_sticks"]
+	for ti in range(5):
+		InventoryManager.select_item(correct_toys[ti])
+		kr.get_node("Walls/Wall_N/Slot_%d" % (ti + 1)).pressed.emit()
+	var w_kr := 0.0
+	while not kr.get_node("Walls/Wall_N/obj_loc2_latch_key_floor").visible and w_kr < 4.5:
+		await get_tree().create_timer(0.2).timeout
+		w_kr += 0.2
+	_assert(kr.get_node("Walls/Wall_N/obj_loc2_latch_key_floor").visible, "KidsRoom shatter revealed floor latch key")
+	kr.get_node("Walls/Wall_N/obj_loc2_latch_key_floor").pressed.emit()
+	_assert(GameState.get_flag("loc2_kidsroom_solved") and InventoryManager.has_item("item_apartment_latch_key"), "Picked up item_apartment_latch_key")
+	kr.get_node("Walls/Wall_N/BtnBackHome").pressed.emit()
+
+	loc2 = await _wait_for_scene("Loc2_Home")
+	if loc2 == null:
+		_finish()
+		return
+	loc2.set_wall(2)  # S -> Exit door now opens with latch key
 	loc2.get_node("Walls/Wall_S/obj_loc2_exit_door").pressed.emit()
 
 	# 4. Mini23_Yard
@@ -309,7 +353,7 @@ func _run_e2e() -> void:
 	loc5.get_node("Walls/Wall_N/obj_loc5_wheel").pressed.emit()
 
 	# 10. Loc6_OperatingRoom -> Good Ending
-	var loc6 := await _wait_for_scene("Loc6_OperatingRoom", 6.0)
+	var loc6 := await _wait_for_scene("Loc6_OperatingRoom", 30.0)
 	if loc6 == null:
 		_finish()
 		return
@@ -317,7 +361,7 @@ func _run_e2e() -> void:
 	_assert(choice_grid.get_child_count() == 8, "Loc6 2x4 choice grid has all 8 options")
 	# Wait for stop-motion sequence to display ChoicePanel (~27s)
 	var waited := 0.0
-	while not loc6.get_node("ChoicePanel").visible and waited < 32.0:
+	while not loc6.get_node("ChoicePanel").visible and waited < 45.0:
 		await get_tree().create_timer(0.5).timeout
 		waited += 0.5
 	_assert(loc6.get_node("ChoicePanel").visible, "Loc6 ChoicePanel appeared after stop-motion sequence")
@@ -345,7 +389,7 @@ func _run_e2e() -> void:
 		if end_bad != null:
 			_assert(GlitchManager.paralysis_active, "End_Bad paralysis active at start")
 			var w_bad := 0.0
-			while not end_bad.get_node("CreditsPanel").visible and w_bad < 26.0:
+			while not end_bad.get_node("CreditsPanel").visible and w_bad < 40.0:
 				await get_tree().create_timer(0.5).timeout
 				w_bad += 0.5
 			_assert(end_bad.get_node("CreditsPanel").visible, "End_Bad credits reached after 4 seasons + Liza")

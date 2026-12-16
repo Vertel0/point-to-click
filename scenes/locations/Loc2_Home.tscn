@@ -37,6 +37,20 @@ is_box = true
 is_fake_box = true
 box_id = "box_2"
 
+[node name="obj_toy_drum" type="TextureButton" parent="Walls/Wall_N"]
+visible = false
+layout_mode = 0
+offset_left = 1220.0
+offset_top = 560.0
+offset_right = 1350.0
+offset_bottom = 690.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_toy_drum"
+state_textures = {
+"default": "res://assets/objects/obj_toy_drum.png"
+}
+sfx_on_click = "sfx_toy_pickup.wav"
+
 [node name="obj_loc2_photo" type="TextureButton" parent="Walls/Wall_E"]
 layout_mode = 0
 offset_left = 280.0
@@ -81,6 +95,34 @@ state_textures = {
 "default": "res://assets/objects/obj_loc2_faucet.png"
 }
 sfx_on_click = "sfx_water_drip_fast.wav"
+
+[node name="obj_toy_clock" type="TextureButton" parent="Walls/Wall_E"]
+visible = false
+layout_mode = 0
+offset_left = 870.0
+offset_top = 140.0
+offset_right = 1000.0
+offset_bottom = 270.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_toy_clock"
+state_textures = {
+"default": "res://assets/objects/obj_toy_clock.png"
+}
+sfx_on_click = "sfx_toy_pickup.wav"
+
+[node name="obj_toy_sticks" type="TextureButton" parent="Walls/Wall_E"]
+visible = false
+layout_mode = 0
+offset_left = 1340.0
+offset_top = 770.0
+offset_right = 1470.0
+offset_bottom = 900.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_toy_sticks"
+state_textures = {
+"default": "res://assets/objects/obj_toy_sticks.png"
+}
+sfx_on_click = "sfx_toy_pickup.wav"
 
 [node name="obj_loc2_exit_door" type="TextureButton" parent="Walls/Wall_S"]
 layout_mode = 0
@@ -127,6 +169,44 @@ state_textures = {
 "empty": "res://assets/objects/obj_loc2_keybox_empty.png",
 "open": "res://assets/objects/obj_loc2_keybox_open.png"
 }
+
+[node name="obj_toy_butterfly" type="TextureButton" parent="Walls/Wall_S"]
+visible = false
+layout_mode = 0
+offset_left = 910.0
+offset_top = 45.0
+offset_right = 1045.0
+offset_bottom = 180.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_toy_butterfly"
+state_textures = {
+"default": "res://assets/objects/obj_toy_butterfly.png"
+}
+sfx_on_click = "sfx_toy_pickup.wav"
+
+[node name="obj_toy_house" type="TextureButton" parent="Walls/Wall_S"]
+visible = false
+layout_mode = 0
+offset_left = 225.0
+offset_top = 185.0
+offset_right = 355.0
+offset_bottom = 310.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_toy_house"
+state_textures = {
+"default": "res://assets/objects/obj_toy_house.png"
+}
+sfx_on_click = "sfx_toy_pickup.wav"
+
+[node name="obj_loc2_kidsroom_door" type="TextureButton" parent="Walls/Wall_W"]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 230.0
+offset_right = 1020.0
+offset_bottom = 890.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc2_kidsroom_door"
+sfx_on_click = "sfx_turn_step.wav"
 
 [node name="obj_card_butterfly" type="TextureButton" parent="Walls/Wall_W"]
 visible = false
