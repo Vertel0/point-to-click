@@ -150,4 +150,7 @@ func _on_handle(_h: Hotspot, _u: String) -> void:
 	if not GameState.get_flag("card_4_found"):
 		SubtitleManager.show_custom("Голос", "Сначала назови предмет на приборной панели.", "#DCE8F5", 2.5)
 		return
+	if not InventoryManager.has_item("item_screwdriver"):
+		SubtitleManager.show_custom("Алексей", "Лучше захватить отвёртку из кармана двери — вдруг калитка садика заклинила.", "#E6DFD3", 2.8)
+		return
 	SceneFlow.transition_to("Mini34_Gate.tscn", Color.BLACK, 0.7)

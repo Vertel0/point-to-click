@@ -2,6 +2,7 @@ extends CanvasLayer
 
 signal turn_left_pressed
 signal turn_right_pressed
+signal item_inspect_requested(item_id: String)
 
 @onready var btn_turn_left: TextureButton = $BtnTurnLeft
 @onready var btn_turn_right: TextureButton = $BtnTurnRight
@@ -57,6 +58,7 @@ func _build_inventory_slots() -> void:
 
 		var idx := i
 		slot.pressed.connect(func(): _on_slot_pressed(idx))
+		slot.gui_input.connect(func(ev: InputEvent): _on_slot_gui_input(idx, ev))
 		slots_container.add_child(slot)
 		_slot_buttons.append(slot)
 		_slot_icons.append(icon)
@@ -72,7 +74,7 @@ func _refresh_inventory() -> void:
 			var info := InventoryManager.get_item_info(item_id)
 			var icon_path := str(info.get("icon", ""))
 			icon.texture = ResourceLoader.load(icon_path) if ResourceLoader.exists(icon_path) else null
-			btn.tooltip_text = "%s\n%s" % [str(info.get("name", item_id)), str(info.get("description", ""))]
+			btn.tooltip_text = "%s\n%s\n(ПКМ — осмотреть)" % [str(info.get("name", item_id)), str(info.get("description", ""))]
 			btn.texture_normal = _tex_slot_sel if InventoryManager.selected_item_id == item_id else _tex_slot
 		else:
 			icon.texture = null
@@ -92,13 +94,20 @@ func _on_slot_pressed(idx: int) -> void:
 		InventoryManager.clear_selection()
 
 
+func _on_slot_gui_input(idx: int, event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		if idx < InventoryManager.items.size():
+			item_inspect_requested.emit(InventoryManager.items[idx])
+			get_viewport().set_input_as_handled()
+
+
 func _update_hint_label() -> void:
 	var sel := InventoryManager.selected_item_id
 	if sel.is_empty():
 		item_hint_label.text = ""
 	else:
 		var info := InventoryManager.get_item_info(sel)
-		item_hint_label.text = "%s — %s" % [str(info.get("name", sel)), str(info.get("description", ""))]
+		item_hint_label.text = "%s — %s  [ПКМ по слоту — осмотреть]" % [str(info.get("name", sel)), str(info.get("description", ""))]
 
 
 func update_wall_badge(wall_index: int, allow_turn: bool) -> void:

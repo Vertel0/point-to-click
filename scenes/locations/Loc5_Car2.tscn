@@ -78,23 +78,21 @@ state_textures = {
 [node name="obj_card_house" type="TextureButton" parent="Walls/Wall_E"]
 visible = false
 layout_mode = 0
-offset_left = 740.0
-offset_top = 500.0
-offset_right = 870.0
-offset_bottom = 630.0
+offset_left = 530.0
+offset_top = 375.0
+offset_right = 715.0
+offset_bottom = 505.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_card_house"
-state_textures = {
-"default": "res://assets/cards/card_house.png"
-}
+state_textures = {}
 sfx_on_click = "sfx_card_click.wav"
 
 [node name="obj_box8_giftbox" type="TextureButton" parent="Walls/Wall_E"]
 layout_mode = 0
-offset_left = 540.0
-offset_top = 450.0
-offset_right = 740.0
-offset_bottom = 600.0
+offset_left = 510.0
+offset_top = 640.0
+offset_right = 710.0
+offset_bottom = 790.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_box8_giftbox"
 state_textures = {

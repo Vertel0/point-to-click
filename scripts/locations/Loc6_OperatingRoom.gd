@@ -7,6 +7,31 @@ extends Control
 
 var _zoom_tween: Tween
 
+const OR_SEQUENCE: Array[Dictionary] = [
+	# Фаза 1: Пробуждение под операционной лампой (01–03)
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_01.jpg", "dur": 2.2},
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_02.jpg", "dur": 2.0},
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_03.jpg", "dur": 2.0},
+	# Фаза 2: 6 карточек Бостонского теста (04–06)
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_04.jpg", "dur": 2.4, "sfx": "sfx_cards_stack.wav", "vo": "vo_loc6_assist_01"},
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_05.jpg", "dur": 2.2},
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_06.jpg", "dur": 2.2},
+	# Фаза 3: Мониторы, ИВЛ и коагулятор (07–09)
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_07.jpg", "dur": 2.4, "sfx": "sfx_coagulator_buzz.wav", "vo": "vo_loc6_assist_02"},
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_08.jpg", "dur": 2.2},
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_09.jpg", "dur": 2.0},
+	# Фаза 4: Кортикальный электрод, писк и выпадение левого поля зрения (10–12)
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_10.jpg", "dur": 2.2, "beep": true, "hemi": 0.95, "vo": "vo_loc6_doc_01"},
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_11.jpg", "dur": 2.0, "hemi": 0.0},
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_12.jpg", "dur": 2.0},
+	# Фаза 5: Медсестра приносит новости о Лизе (13–14)
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_13.jpg", "dur": 2.6, "sfx": "sfx_or_door.wav", "vo": "vo_loc6_nurse_01"},
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_14.jpg", "dur": 2.4},
+	# Фаза 6: Доктор Орлов и финальный тест памяти (15–16)
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_15.jpg", "dur": 2.4, "vo": "vo_loc6_doc_02"},
+	{"path": "res://assets/cutscenes/02_operating_room/cs2_or_16.jpg", "dur": 2.5},
+]
+
 
 func _ready() -> void:
 	GameState.current_location_id = "Loc6_OperatingRoom"
@@ -31,63 +56,37 @@ func _show_frame(tex_path: String, duration_sec: float) -> void:
 	front_frame.modulate.a = 0.0
 
 	var fade_tw := create_tween()
-	fade_tw.tween_property(front_frame, "modulate:a", 1.0, 0.5)
+	fade_tw.tween_property(front_frame, "modulate:a", 1.0, 0.45)
 
 	if _zoom_tween and _zoom_tween.is_valid():
 		_zoom_tween.kill()
 	_zoom_tween = create_tween()
-	_zoom_tween.tween_property(front_frame, "scale", Vector2(1.03, 1.03), max(1.0, duration_sec))
+	_zoom_tween.tween_property(front_frame, "scale", Vector2(1.025, 1.025), max(1.0, duration_sec))
 
 
 func _run_stop_motion_sequence() -> void:
-	# Кадр 1 (0-4с)
-	_show_frame("res://assets/backgrounds/bg_loc6_frame1_lamp.png", 4.0)
-	await get_tree().create_timer(4.0).timeout
-	if not is_inside_tree():
-		return
+	for step in OR_SEQUENCE:
+		if not is_inside_tree():
+			return
+		var path := str(step.get("path", ""))
+		var dur := float(step.get("dur", 2.2))
+		_show_frame(path, dur)
 
-	# Кадр 2 (4-9с) - 6 карточек
-	_show_frame("res://assets/backgrounds/bg_loc6_frame2_cards.png", 5.0)
-	AudioManager.play_sfx("sfx_cards_stack.wav")
-	AudioManager.play_vo("vo_loc6_assist_01")
-	await get_tree().create_timer(5.0).timeout
-	if not is_inside_tree():
-		return
+		if bool(step.get("beep", false)):
+			GlitchManager.trigger_beep_glitch(0.25)
+		if step.has("hemi"):
+			GlitchManager.set_left_hemifield(float(step.get("hemi", 0.0)))
+		var sfx := str(step.get("sfx", ""))
+		if not sfx.is_empty():
+			AudioManager.play_sfx(sfx)
+		var vo := str(step.get("vo", ""))
+		if not vo.is_empty():
+			AudioManager.play_vo(vo)
 
-	# Кадр 3 (9-14с) - мониторы, ИВЛ, коагулятор
-	_show_frame("res://assets/backgrounds/bg_loc6_frame3_monitors.png", 5.0)
-	AudioManager.play_sfx("sfx_coagulator_buzz.wav")
-	AudioManager.play_vo("vo_loc6_assist_02")
-	await get_tree().create_timer(5.0).timeout
-	if not is_inside_tree():
-		return
+		await get_tree().create_timer(dur).timeout
 
-	# Кадр 4 (14-19с) - электрод, писк, выпадение левого поля на 1.8с
-	_show_frame("res://assets/backgrounds/bg_loc6_frame4_electrode.png", 5.0)
-	GlitchManager.trigger_beep_glitch(0.25)
-	GlitchManager.set_left_hemifield(0.95)
-	AudioManager.play_vo("vo_loc6_doc_01")
-	await get_tree().create_timer(1.8).timeout
-	if not is_inside_tree():
-		return
-	GlitchManager.set_left_hemifield(0.0)
-	await get_tree().create_timer(3.2).timeout
-	if not is_inside_tree():
-		return
-
-	# Кадр 5 (19-24с) - медсестра сообщает о Лизе
-	_show_frame("res://assets/backgrounds/bg_loc6_frame5_nurse.png", 5.0)
-	AudioManager.play_sfx("sfx_or_door.wav")
-	AudioManager.play_vo("vo_loc6_nurse_01")
-	await get_tree().create_timer(5.0).timeout
-	if not is_inside_tree():
-		return
-
-	# Кадр 6 (24-30с) - доктор Орлов + сетка 2x4 выбора памяти
-	_show_frame("res://assets/backgrounds/bg_loc6_frame6_orlov.png", 6.0)
-	AudioManager.play_vo("vo_loc6_doc_02")
-	await get_tree().create_timer(2.5).timeout
 	if is_inside_tree():
+		GlitchManager.set_left_hemifield(0.0)
 		choice_panel.visible = true
 
 

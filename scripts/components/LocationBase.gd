@@ -28,12 +28,24 @@ func _ready() -> void:
 
 	hud.turn_left_pressed.connect(func(): step_wall(-1))
 	hud.turn_right_pressed.connect(func(): step_wall(1))
+	if hud.has_signal("item_inspect_requested"):
+		hud.item_inspect_requested.connect(_on_hud_item_inspect)
 
 	var initial_wall := start_wall
 	if not allowed_walls.has(initial_wall) and not allowed_walls.is_empty():
 		initial_wall = allowed_walls[0]
 	set_wall(initial_wall, true)
 	_on_location_ready()
+
+
+func _on_hud_item_inspect(item_id: String) -> void:
+	var info := InventoryManager.get_item_info(item_id)
+	if info.is_empty():
+		return
+	var icon_path := str(info.get("icon", ""))
+	var title_text := str(info.get("name", item_id))
+	var desc_text := str(info.get("description", ""))
+	show_image_popup(icon_path, title_text, desc_text)
 
 
 func _unhandled_input(event: InputEvent) -> void:
