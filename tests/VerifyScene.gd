@@ -24,6 +24,7 @@ func _run_all() -> void:
 		"res://scenes/locations/Loc1_Street.tscn",
 		"res://scenes/locations/Mini12_Entrance.tscn",
 		"res://scenes/locations/Loc2_Home.tscn",
+		"res://scenes/locations/Loc2_KidsRoom.tscn",
 		"res://scenes/locations/Mini23_Yard.tscn",
 		"res://scenes/locations/Loc3_Car1.tscn",
 		"res://scenes/locations/Mini34_Gate.tscn",

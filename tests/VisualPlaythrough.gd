@@ -310,8 +310,8 @@ func _run() -> void:
 	await _shot("loc5_N_headlights")
 	await _click_node(loc5.get_node("Walls/Wall_N/obj_loc5_wheel"))
 
-	# Loc6_OperatingRoom
-	var loc6 := await _wait_scene("Loc6_OperatingRoom", 6.0)
+	# Loc6_OperatingRoom (after Loc5 15-frame car crash cutscene)
+	var loc6 := await _wait_scene("Loc6_OperatingRoom", 25.0)
 	await _shot("loc6_frame1")
 	while not loc6.get_node("ChoicePanel").visible:
 		await get_tree().create_timer(0.5).timeout
