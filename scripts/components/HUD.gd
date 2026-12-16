@@ -1,0 +1,113 @@
+extends CanvasLayer
+
+signal turn_left_pressed
+signal turn_right_pressed
+
+@onready var btn_turn_left: TextureButton = $BtnTurnLeft
+@onready var btn_turn_right: TextureButton = $BtnTurnRight
+@onready var wall_label: Label = $WallBadge/WallLabel
+@onready var item_hint_label: Label = $ItemHintLabel
+@onready var slots_container: HBoxContainer = $InventoryBar/SlotsContainer
+
+var _slot_buttons: Array[TextureButton] = []
+var _slot_icons: Array[TextureRect] = []
+var _tex_slot: Texture2D
+var _tex_slot_sel: Texture2D
+
+const WALL_NAMES := ["СЕВЕР (N)", "ВОСТОК (E)", "ЮГ (S)", "ЗАПАД (W)"]
+
+
+func _ready() -> void:
+	_tex_slot = ResourceLoader.load("res://assets/ui/ui_inv_slot.png")
+	_tex_slot_sel = ResourceLoader.load("res://assets/ui/ui_inv_slot_selected.png")
+
+	btn_turn_left.pressed.connect(func(): turn_left_pressed.emit())
+	btn_turn_right.pressed.connect(func(): turn_right_pressed.emit())
+
+	_build_inventory_slots()
+	InventoryManager.inventory_changed.connect(_refresh_inventory)
+	InventoryManager.item_selected.connect(_on_item_selected)
+	_refresh_inventory()
+
+
+func _build_inventory_slots() -> void:
+	for child in slots_container.get_children():
+		child.queue_free()
+	_slot_buttons.clear()
+	_slot_icons.clear()
+
+	for i in range(8):
+		var slot := TextureButton.new()
+		slot.custom_minimum_size = Vector2(100, 100)
+		slot.ignore_texture_size = true
+		slot.stretch_mode = TextureButton.STRETCH_SCALE
+		slot.texture_normal = _tex_slot
+		slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+		var icon := TextureRect.new()
+		icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+		icon.offset_left = 10
+		icon.offset_top = 10
+		icon.offset_right = -10
+		icon.offset_bottom = -10
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		slot.add_child(icon)
+
+		var idx := i
+		slot.pressed.connect(func(): _on_slot_pressed(idx))
+		slots_container.add_child(slot)
+		_slot_buttons.append(slot)
+		_slot_icons.append(icon)
+
+
+func _refresh_inventory() -> void:
+	var items := InventoryManager.items
+	for i in range(8):
+		var btn := _slot_buttons[i]
+		var icon := _slot_icons[i]
+		if i < items.size():
+			var item_id := items[i]
+			var info := InventoryManager.get_item_info(item_id)
+			var icon_path := str(info.get("icon", ""))
+			icon.texture = ResourceLoader.load(icon_path) if ResourceLoader.exists(icon_path) else null
+			btn.tooltip_text = "%s\n%s" % [str(info.get("name", item_id)), str(info.get("description", ""))]
+			btn.texture_normal = _tex_slot_sel if InventoryManager.selected_item_id == item_id else _tex_slot
+		else:
+			icon.texture = null
+			btn.tooltip_text = ""
+			btn.texture_normal = _tex_slot
+	_update_hint_label()
+
+
+func _on_item_selected(_id: String) -> void:
+	_refresh_inventory()
+
+
+func _on_slot_pressed(idx: int) -> void:
+	if idx < InventoryManager.items.size():
+		InventoryManager.select_item(InventoryManager.items[idx])
+	else:
+		InventoryManager.clear_selection()
+
+
+func _update_hint_label() -> void:
+	var sel := InventoryManager.selected_item_id
+	if sel.is_empty():
+		item_hint_label.text = ""
+	else:
+		var info := InventoryManager.get_item_info(sel)
+		item_hint_label.text = "%s — %s" % [str(info.get("name", sel)), str(info.get("description", ""))]
+
+
+func update_wall_badge(wall_index: int, allow_turn: bool) -> void:
+	if wall_index >= 0 and wall_index < WALL_NAMES.size():
+		wall_label.text = WALL_NAMES[wall_index]
+	btn_turn_left.visible = allow_turn
+	btn_turn_right.visible = allow_turn
+
+
+func set_arrows_modulate(col: Color) -> void:
+	btn_turn_left.modulate = col
+	btn_turn_right.modulate = col

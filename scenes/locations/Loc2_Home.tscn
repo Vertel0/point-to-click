@@ -1,0 +1,156 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/core/LocationBase.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/locations/Loc2_Home.gd" id="2_loc2"]
+[ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
+
+[node name="Loc2_Home" instance=ExtResource("1_base")]
+script = ExtResource("2_loc2")
+location_id = "Loc2_Home"
+ambient_file = "amb_home_clock_drip.ogg"
+
+[node name="obj_loc2_clock" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 800.0
+offset_top = 150.0
+offset_right = 1110.0
+offset_bottom = 460.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc2_clock"
+state_textures = {
+"default": "res://assets/objects/obj_loc2_clock_2147.png"
+}
+
+[node name="obj_box2_drawer" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 650.0
+offset_right = 1130.0
+offset_bottom = 740.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_box2_drawer"
+state_textures = {
+"default": "res://assets/objects/obj_box2_drawer_closed.png",
+"open": "res://assets/objects/obj_box2_drawer_open.png"
+}
+is_box = true
+is_fake_box = true
+box_id = "box_2"
+
+[node name="obj_loc2_photo" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 260.0
+offset_right = 420.0
+offset_bottom = 410.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc2_photo"
+
+[node name="obj_loc2_note" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 1340.0
+offset_top = 520.0
+offset_right = 1500.0
+offset_bottom = 640.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc2_note"
+sfx_on_click = "sfx_paper_rustle.wav"
+
+[node name="obj_loc2_battery" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 1540.0
+offset_top = 360.0
+offset_right = 1630.0
+offset_bottom = 430.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc2_battery"
+state_textures = {
+"default": "res://assets/objects/obj_loc2_battery.png"
+}
+sfx_on_click = "sfx_card_click.wav"
+
+[node name="obj_loc2_faucet" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 1030.0
+offset_top = 280.0
+offset_right = 1280.0
+offset_bottom = 520.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc2_faucet"
+state_textures = {
+"default": "res://assets/objects/obj_loc2_faucet.png"
+}
+sfx_on_click = "sfx_water_drip_fast.wav"
+
+[node name="obj_loc2_exit_door" type="TextureButton" parent="Walls/Wall_S"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 210.0
+offset_right = 900.0
+offset_bottom = 900.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc2_exit_door"
+
+[node name="obj_loc2_answering" type="TextureButton" parent="Walls/Wall_S"]
+layout_mode = 0
+offset_left = 990.0
+offset_top = 540.0
+offset_right = 1240.0
+offset_bottom = 670.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc2_answering"
+state_textures = {
+"default": "res://assets/objects/obj_loc2_answering_broken.png",
+"ready": "res://assets/objects/obj_loc2_answering_ready.png"
+}
+
+[node name="obj_loc2_backpack" type="TextureButton" parent="Walls/Wall_S"]
+layout_mode = 0
+offset_left = 1290.0
+offset_top = 665.0
+offset_right = 1490.0
+offset_bottom = 915.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc2_backpack"
+sfx_on_click = "sfx_paper_rustle.wav"
+
+[node name="obj_loc2_keybox" type="TextureButton" parent="Walls/Wall_S"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 320.0
+offset_right = 400.0
+offset_bottom = 560.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc2_keybox"
+state_textures = {
+"default": "res://assets/objects/obj_loc2_keybox_locked.png",
+"empty": "res://assets/objects/obj_loc2_keybox_empty.png",
+"open": "res://assets/objects/obj_loc2_keybox_open.png"
+}
+
+[node name="obj_card_butterfly" type="TextureButton" parent="Walls/Wall_W"]
+visible = false
+layout_mode = 0
+offset_left = 915.0
+offset_top = 385.0
+offset_right = 990.0
+offset_bottom = 480.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_card_butterfly"
+sfx_on_click = "sfx_card_click.wav"
+
+[node name="obj_box3_tin" type="TextureButton" parent="Walls/Wall_W"]
+layout_mode = 0
+offset_left = 1040.0
+offset_top = 480.0
+offset_right = 1150.0
+offset_bottom = 560.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_box3_tin"
+state_textures = {
+"default": "res://assets/objects/obj_box3_tin_closed.png",
+"open": "res://assets/objects/obj_box3_tin_open.png"
+}
+is_box = true
+is_fake_box = true
+box_id = "box_3"

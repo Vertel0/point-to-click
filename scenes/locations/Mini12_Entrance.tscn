@@ -1,0 +1,62 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/core/LocationBase.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/locations/Mini12_Entrance.gd" id="2_m12"]
+[ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
+
+[node name="Mini12_Entrance" instance=ExtResource("1_base")]
+script = ExtResource("2_m12")
+location_id = "Mini12_Entrance"
+ambient_file = "amb_entrance_drip.ogg"
+allowed_walls = Array[int]([0])
+
+[node name="obj_mini12_mailbox" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 1260.0
+offset_top = 180.0
+offset_right = 1860.0
+offset_bottom = 520.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_mini12_mailbox"
+state_textures = {
+"default": "res://assets/objects/obj_mini12_mailbox_closed.png",
+"open": "res://assets/objects/obj_mini12_mailbox_open.png"
+}
+sfx_on_click = "sfx_tin_open.wav"
+
+[node name="obj_mini12_intercom" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 260.0
+offset_right = 570.0
+offset_bottom = 440.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_mini12_intercom"
+state_textures = {
+"default": "res://assets/objects/obj_mini12_intercom.png"
+}
+
+[node name="BtnBackToStreet" type="Button" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 80.0
+offset_right = 244.0
+offset_bottom = 124.0
+theme_override_font_sizes/font_size = 18
+text = "← Назад на улицу"
+
+[node name="obj_mini12_lock" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 860.0
+offset_top = 440.0
+offset_right = 1060.0
+offset_bottom = 660.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_mini12_lock"
+state_textures = {
+"default": "res://assets/objects/obj_mini12_lock.png"
+}
+required_item = "item_home_keys"
+consume_item = false
+sfx_on_click = "sfx_door_unlock.wav"
+hint_locked = "Дверь квартиры №14 заперта. Нужно выбрать связку ключей в инвентаре."

@@ -1,0 +1,190 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/core/LocationBase.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/locations/Loc4_Kindergarten.gd" id="2_loc4"]
+[ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
+
+[node name="Loc4_Kindergarten" instance=ExtResource("1_base")]
+script = ExtResource("2_loc4")
+location_id = "Loc4_Kindergarten"
+ambient_file = "amb_kindergarten_eerie.ogg"
+
+[node name="obj_loc4_liza_locker" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 1050.0
+offset_top = 410.0
+offset_right = 1190.0
+offset_bottom = 830.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc4_liza_locker"
+state_textures = {
+"default": "res://assets/objects/obj_loc4_locker_closed.png",
+"open": "res://assets/objects/obj_loc4_locker_open.png"
+}
+required_item = "item_locker_key"
+sfx_on_click = "sfx_locker_open.wav"
+hint_locked = "Шкафчик Лизы со значком солнышка заперт. Нужен маленький ключик."
+
+[node name="obj_box7_crane_box" type="TextureButton" parent="Walls/Wall_N"]
+visible = false
+layout_mode = 0
+offset_left = 1060.0
+offset_top = 540.0
+offset_right = 1190.0
+offset_bottom = 640.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_box7_crane_box"
+state_textures = {
+"default": "res://assets/objects/obj_box7_closed.png",
+"open": "res://assets/objects/obj_box7_open.png"
+}
+is_box = true
+is_fake_box = false
+box_id = "box_7"
+
+[node name="obj_card_clock" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 1098.0
+offset_top = 548.0
+offset_right = 1213.0
+offset_bottom = 668.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_card_clock"
+sfx_on_click = "sfx_card_click.wav"
+
+[node name="obj_loc4_blocks" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 1580.0
+offset_top = 540.0
+offset_right = 1720.0
+offset_bottom = 660.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc4_blocks"
+state_textures = {
+"default": "res://assets/objects/obj_loc4_blocks.png"
+}
+
+[node name="obj_box6_craft" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 1240.0
+offset_top = 610.0
+offset_right = 1420.0
+offset_bottom = 750.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_box6_craft"
+state_textures = {
+"default": "res://assets/objects/obj_box6_closed.png",
+"open": "res://assets/objects/obj_box6_open.png"
+}
+is_box = true
+is_fake_box = true
+box_id = "box_6"
+
+[node name="obj_loc4_bed_liza" type="TextureButton" parent="Walls/Wall_S"]
+layout_mode = 0
+offset_left = 820.0
+offset_top = 560.0
+offset_right = 1140.0
+offset_bottom = 800.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc4_bed_liza"
+state_textures = {
+"default": "res://assets/objects/obj_loc4_bed_bag.png",
+"empty": "res://assets/objects/obj_loc4_bed_empty.png"
+}
+sfx_on_click = "sfx_paper_rustle.wav"
+
+[node name="obj_loc4_nightstand" type="TextureButton" parent="Walls/Wall_S"]
+layout_mode = 0
+offset_left = 1720.0
+offset_top = 560.0
+offset_right = 1910.0
+offset_bottom = 870.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc4_nightstand"
+state_textures = {
+"default": "res://assets/objects/obj_loc4_nightstand_closed.png",
+"open": "res://assets/objects/obj_loc4_nightstand_open.png"
+}
+sfx_on_click = "sfx_drawer_open.wav"
+
+[node name="obj_loc4_calendar" type="TextureButton" parent="Walls/Wall_S"]
+layout_mode = 0
+offset_left = 1750.0
+offset_top = 210.0
+offset_right = 1900.0
+offset_bottom = 460.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc4_calendar"
+state_textures = {
+"default": "res://assets/objects/obj_loc4_calendar_0604.png"
+}
+
+[node name="obj_loc4_exit_door" type="TextureButton" parent="Walls/Wall_W"]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 240.0
+offset_right = 1110.0
+offset_bottom = 860.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc4_exit_door"
+state_textures = {
+"default": "res://assets/objects/obj_loc4_door_closed.png",
+"open": "res://assets/objects/obj_loc4_door_open.png"
+}
+
+[node name="obj_loc4_exit_lock" type="TextureButton" parent="Walls/Wall_W"]
+layout_mode = 0
+offset_left = 1130.0
+offset_top = 450.0
+offset_right = 1220.0
+offset_bottom = 590.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc4_exit_lock"
+state_textures = {
+"default": "res://assets/objects/obj_loc4_lock_off.png",
+"on": "res://assets/objects/obj_loc4_lock_on.png",
+"open": "res://assets/objects/obj_loc4_lock_open.png"
+}
+
+[node name="obj_loc4_panel" type="TextureButton" parent="Walls/Wall_W"]
+layout_mode = 0
+offset_left = 1520.0
+offset_top = 340.0
+offset_right = 1730.0
+offset_bottom = 610.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc4_panel"
+state_textures = {
+"default": "res://assets/objects/obj_loc4_panel_closed.png",
+"off": "res://assets/objects/obj_loc4_panel_off.png",
+"on": "res://assets/objects/obj_loc4_panel_on.png"
+}
+required_item = "item_panel_key"
+sfx_on_click = "sfx_tin_open.wav"
+hint_locked = "Распределительный щиток заперт на треугольный ключ."
+
+[node name="BreakerButtons" type="HBoxContainer" parent="Walls/Wall_W"]
+visible = false
+layout_mode = 0
+offset_left = 1525.0
+offset_top = 520.0
+offset_right = 1725.0
+offset_bottom = 570.0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="B1" type="Button" parent="Walls/Wall_W/BreakerButtons"]
+custom_minimum_size = Vector2(60, 44)
+layout_mode = 2
+text = "OFF"
+
+[node name="B2" type="Button" parent="Walls/Wall_W/BreakerButtons"]
+custom_minimum_size = Vector2(60, 44)
+layout_mode = 2
+text = "OFF"
+
+[node name="B3" type="Button" parent="Walls/Wall_W/BreakerButtons"]
+custom_minimum_size = Vector2(60, 44)
+layout_mode = 2
+text = "OFF"

@@ -1,0 +1,147 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/core/LocationBase.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/locations/Loc1_Street.gd" id="2_loc1"]
+[ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
+[ext_resource type="Texture2D" path="res://assets/objects/obj_loc1_far_headlights.png" id="4_hl"]
+
+[node name="Loc1_Street" instance=ExtResource("1_base")]
+script = ExtResource("2_loc1")
+location_id = "Loc1_Street"
+ambient_file = "amb_street_fog.ogg"
+
+[node name="obj_loc1_far_headlights" type="TextureRect" parent="Walls/Wall_N"]
+visible = false
+layout_mode = 0
+offset_left = 660.0
+offset_top = 380.0
+offset_right = 1260.0
+offset_bottom = 840.0
+mouse_filter = 2
+texture = ExtResource("4_hl")
+expand_mode = 1
+
+[node name="obj_loc1_road" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 380.0
+offset_right = 1260.0
+offset_bottom = 840.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc1_road"
+
+[node name="obj_loc1_signpost" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 1440.0
+offset_top = 220.0
+offset_right = 1660.0
+offset_bottom = 900.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc1_signpost"
+required_item = "item_sign_arrow"
+sfx_on_click = "sfx_metal_mount.wav"
+hint_locked = "Пустой металлический столб. Сорванной стрелки нет на месте."
+
+[node name="obj_card_table" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 1630.0
+offset_top = 510.0
+offset_right = 1725.0
+offset_bottom = 620.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_card_table"
+sfx_on_click = "sfx_card_click.wav"
+
+[node name="obj_loc1_wire" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 740.0
+offset_right = 600.0
+offset_bottom = 830.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc1_wire"
+state_textures = {
+"default": "res://assets/objects/obj_loc1_wire.png"
+}
+sfx_on_click = "sfx_metal_clink.wav"
+
+[node name="obj_card_ball" type="TextureButton" parent="Walls/Wall_S"]
+visible = false
+layout_mode = 0
+offset_left = 855.0
+offset_top = 790.0
+offset_right = 980.0
+offset_bottom = 870.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_card_ball"
+sfx_on_click = "sfx_card_click.wav"
+
+[node name="obj_loc1_payphone" type="TextureButton" parent="Walls/Wall_S"]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 130.0
+offset_right = 630.0
+offset_bottom = 870.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc1_payphone"
+state_textures = {
+"default": "res://assets/objects/obj_loc1_payphone_idle.png",
+"used": "res://assets/objects/obj_loc1_payphone_used.png"
+}
+required_item = "item_coin"
+sfx_on_click = "sfx_metal_clink.wav"
+hint_locked = "Старый таксофон. В монетоприёмник нужна монета."
+
+[node name="obj_loc1_board" type="TextureButton" parent="Walls/Wall_S"]
+layout_mode = 0
+offset_left = 1210.0
+offset_top = 170.0
+offset_right = 1710.0
+offset_bottom = 810.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc1_board"
+
+[node name="obj_loc1_drain" type="TextureButton" parent="Walls/Wall_W"]
+layout_mode = 0
+offset_left = 840.0
+offset_top = 880.0
+offset_right = 1080.0
+offset_bottom = 990.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc1_drain"
+state_textures = {
+"default": "res://assets/objects/obj_loc1_drain_coin.png",
+"empty": "res://assets/objects/obj_loc1_drain_empty.png"
+}
+required_item = "item_wire"
+vo_on_click = "vo_loc1_alex_drain"
+sfx_on_click = "sfx_metal_clink.wav"
+
+[node name="obj_loc1_sign_arrow" type="TextureButton" parent="Walls/Wall_W"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 790.0
+offset_right = 700.0
+offset_bottom = 880.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc1_sign_arrow"
+state_textures = {
+"default": "res://assets/objects/obj_loc1_sign_arrow.png"
+}
+sfx_on_click = "sfx_metal_clink.wav"
+
+[node name="obj_box1_street" type="TextureButton" parent="Walls/Wall_W"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 720.0
+offset_right = 390.0
+offset_bottom = 870.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_box1_street"
+state_textures = {
+"default": "res://assets/objects/obj_box1_closed.png",
+"open": "res://assets/objects/obj_box1_open.png"
+}
+is_box = true
+is_fake_box = true
+box_id = "box_1"

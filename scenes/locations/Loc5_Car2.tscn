@@ -1,0 +1,106 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/core/LocationBase.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/locations/Loc5_Car2.gd" id="2_loc5"]
+[ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
+[ext_resource type="Texture2D" path="res://assets/objects/obj_loc5_headlights.png" id="4_hl"]
+
+[node name="Loc5_Car2" instance=ExtResource("1_base")]
+script = ExtResource("2_loc5")
+location_id = "Loc5_Car2"
+ambient_file = "amb_car_rain_wipers.ogg"
+
+[node name="obj_loc5_headlights" type="TextureRect" parent="Walls/Wall_N"]
+visible = false
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_hl")
+expand_mode = 1
+
+[node name="obj_loc5_mirror" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 840.0
+offset_top = 120.0
+offset_right = 1120.0
+offset_bottom = 230.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc5_mirror"
+state_textures = {
+"default": "res://assets/objects/obj_loc5_mirror.png"
+}
+
+[node name="obj_loc5_wheel" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 580.0
+offset_right = 840.0
+offset_bottom = 940.0
+pivot_offset = Vector2(230, 180)
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc5_wheel"
+state_textures = {
+"default": "res://assets/objects/obj_loc5_wheel.png"
+}
+
+[node name="SteerPrompt" type="Label" parent="Walls/Wall_N"]
+visible = false
+layout_mode = 0
+offset_left = 360.0
+offset_top = 500.0
+offset_right = 940.0
+offset_bottom = 570.0
+theme_override_colors/font_color = Color(0.960784, 0.772549, 0.258824, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 38
+text = ">>> ВЫВЕРНУТЬ ВПРАВО! <<<"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="obj_loc5_liza" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 1060.0
+offset_top = 190.0
+offset_right = 1720.0
+offset_bottom = 1040.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_loc5_liza"
+state_textures = {
+"default": "res://assets/objects/obj_loc5_liza.png"
+}
+
+[node name="obj_card_house" type="TextureButton" parent="Walls/Wall_E"]
+visible = false
+layout_mode = 0
+offset_left = 740.0
+offset_top = 500.0
+offset_right = 870.0
+offset_bottom = 630.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_card_house"
+state_textures = {
+"default": "res://assets/cards/card_house.png"
+}
+sfx_on_click = "sfx_card_click.wav"
+
+[node name="obj_box8_giftbox" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 450.0
+offset_right = 740.0
+offset_bottom = 600.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_box8_giftbox"
+state_textures = {
+"default": "res://assets/objects/obj_box8_closed.png",
+"open": "res://assets/objects/obj_box8_open.png"
+}
+is_box = true
+is_fake_box = true
+box_id = "box_8"

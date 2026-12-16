@@ -1,0 +1,90 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/locations/End_Good.gd" id="1_eg"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_end_good_ward.png" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
+[ext_resource type="Texture2D" path="res://assets/objects/obj_end_good_anna_liza.png" id="4_al"]
+
+[node name="End_Good" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eg")
+
+[node name="WardBackground" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="obj_end_good_anna_liza" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 420.0
+offset_top = 240.0
+offset_right = 1040.0
+offset_bottom = 1080.0
+texture = ExtResource("4_al")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="obj_end_good_hand" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_hs")
+hotspot_id = "obj_end_good_hand"
+state_textures = {
+"default": "res://assets/objects/obj_end_good_hand_still.png",
+"move": "res://assets/objects/obj_end_good_hand_move.png"
+}
+
+[node name="PromptLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 100.0
+offset_right = 1360.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(0.14, 0.11, 0.06, 1)
+theme_override_font_sizes/font_size = 32
+text = "Кликни, чтобы пошевелить пальцами"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreditsPanel" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 60.0
+offset_top = 80.0
+offset_right = 700.0
+offset_bottom = 380.0
+theme_override_constants/separation = 20
+
+[node name="EndingTitle" type="Label" parent="CreditsPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.18, 0.1, 1)
+theme_override_font_sizes/font_size = 48
+text = "Хорошая концовка: «Я здесь»"
+
+[node name="EndingSub" type="Label" parent="CreditsPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.18, 0.1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Память чиста. Лиза и Анна рядом."
+
+[node name="BtnMenu" type="Button" parent="CreditsPanel"]
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "В главное меню"

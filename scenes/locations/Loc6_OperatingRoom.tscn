@@ -1,0 +1,71 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/locations/Loc6_OperatingRoom.gd" id="1_loc6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sterile"]
+bg_color = Color(0.92, 0.96, 0.98, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2, 0.35, 0.45, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Loc6_OperatingRoom" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_loc6")
+
+[node name="BackFrame" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(960, 540)
+expand_mode = 1
+
+[node name="FrontFrame" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(960, 540)
+expand_mode = 1
+
+[node name="ChoicePanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 270.0
+offset_top = 320.0
+offset_right = 1650.0
+offset_bottom = 760.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sterile")
+
+[node name="VBox" type="VBoxContainer" parent="ChoicePanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HeaderLabel" type="Label" parent="ChoicePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.14, 0.2, 1)
+theme_override_font_sizes/font_size = 28
+text = "Что дочка положила тебе в коробку перед поездкой?"
+horizontal_alignment = 1
+
+[node name="ChoiceGrid" type="GridContainer" parent="ChoicePanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 4

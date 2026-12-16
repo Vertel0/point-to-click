@@ -1,0 +1,46 @@
+[gd_resource type="AudioBusLayout" format=3 uid="uid://de5yq3kvp2h42"]
+
+[sub_resource type="AudioEffectHighPassFilter" id="AudioEffectHighPassFilter_muffled"]
+resource_name = "HighPassFilter"
+cutoff_hz = 300.0
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_muffled"]
+resource_name = "LowPassFilter"
+cutoff_hz = 2200.0
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_muffled"]
+resource_name = "Reverb"
+room_size = 0.65
+wet = 0.35
+
+[resource]
+bus/1/name = &"Ambient"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = -4.0
+bus/1/send = &"Master"
+bus/2/name = &"SFX"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+bus/3/name = &"VO_Doctor_Muffled"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"Master"
+bus/3/effect/0/effect = SubResource("AudioEffectHighPassFilter_muffled")
+bus/3/effect/0/enabled = true
+bus/3/effect/1/effect = SubResource("AudioEffectLowPassFilter_muffled")
+bus/3/effect/1/enabled = true
+bus/3/effect/2/effect = SubResource("AudioEffectReverb_muffled")
+bus/3/effect/2/enabled = true
+bus/4/name = &"VO_Clean"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"Master"

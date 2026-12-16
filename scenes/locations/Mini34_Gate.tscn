@@ -1,0 +1,64 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/core/LocationBase.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/locations/Mini34_Gate.gd" id="2_m34"]
+[ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
+
+[node name="Mini34_Gate" instance=ExtResource("1_base")]
+script = ExtResource("2_m34")
+location_id = "Mini34_Gate"
+ambient_file = "amb_rain_heavy.ogg"
+allowed_walls = Array[int]([0])
+
+[node name="obj_mini34_latch" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 580.0
+offset_right = 1040.0
+offset_bottom = 720.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_mini34_latch"
+state_textures = {
+"default": "res://assets/objects/obj_mini34_latch_locked.png",
+"open": "res://assets/objects/obj_mini34_latch_open.png"
+}
+required_item = "item_screwdriver"
+consume_item = false
+sfx_on_click = "sfx_rusty_gate.wav"
+hint_locked = "Ржавая щеколда заклинила. Нужно поддеть её отвёрткой."
+
+[node name="obj_mini34_sign" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 260.0
+offset_right = 580.0
+offset_bottom = 500.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_mini34_sign"
+state_textures = {
+"closed": "res://assets/objects/obj_mini34_sign_closed.png",
+"default": "res://assets/objects/obj_mini34_sign_garbled.png"
+}
+
+[node name="obj_mini34_list" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 1320.0
+offset_top = 210.0
+offset_right = 1700.0
+offset_bottom = 490.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_mini34_list"
+sfx_on_click = "sfx_paper_rustle.wav"
+
+[node name="obj_mini34_door" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 710.0
+offset_top = 210.0
+offset_right = 1200.0
+offset_bottom = 750.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_mini34_door"
+state_textures = {
+"default": "res://assets/objects/obj_mini34_door.png"
+}
+sfx_on_click = "sfx_heavy_door.wav"

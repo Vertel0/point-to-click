@@ -1,0 +1,90 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/components/KeypadPopup.gd" id="1_kp"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_keypad_bg.png" id="2_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_disp"]
+bg_color = Color(0.05, 0.06, 0.08, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.86, 0.91, 0.96, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="KeypadPopup" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kp")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Panel" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 750.0
+offset_top = 200.0
+offset_right = 1170.0
+offset_bottom = 760.0
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="TitleLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 24.0
+offset_right = 400.0
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 20
+text = "ВВЕДИТЕ КОД"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DisplayBg" type="PanelContainer" parent="Panel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 66.0
+offset_right = 380.0
+offset_bottom = 134.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_disp")
+
+[node name="DisplayLabel" type="Label" parent="Panel/DisplayBg"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.772549, 0.258824, 1)
+theme_override_font_sizes/font_size = 34
+text = "----"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeypadGrid" type="GridContainer" parent="Panel"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 156.0
+offset_right = 366.0
+offset_bottom = 472.0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="BtnClose" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 492.0
+offset_right = 290.0
+offset_bottom = 536.0
+theme_override_font_sizes/font_size = 20
+text = "Закрыть"

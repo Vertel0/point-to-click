@@ -1,0 +1,74 @@
+{
+  "item_home_keys": {
+    "id": "item_home_keys",
+    "name": "Ключи от квартиры",
+    "description": "Связка квартирных ключей с маленьким пластиковым брелоком-солнышком.",
+    "icon": "res://assets/ui/icon_home_keys.png"
+  },
+  "item_wire": {
+    "id": "item_wire",
+    "name": "Проволока с магнитом",
+    "description": "Изогнутая стальная проволока с маленьким круглым магнитом на конце.",
+    "icon": "res://assets/ui/icon_wire.png"
+  },
+  "item_coin": {
+    "id": "item_coin",
+    "name": "Монета",
+    "description": "Старая потускневшая металлическая монета для таксофона.",
+    "icon": "res://assets/ui/icon_coin.png"
+  },
+  "item_receipt": {
+    "id": "item_receipt",
+    "name": "Квитанция (4815)",
+    "description": "Сложенная бумажная квитанция: ул. Садовая, д. 14, код домофона 4815.",
+    "icon": "res://assets/ui/icon_receipt.png"
+  },
+  "item_sign_arrow": {
+    "id": "item_sign_arrow",
+    "name": "Стрелка «Садовая, 14»",
+    "description": "Сорванная ржавая табличка-указатель с названием улицы.",
+    "icon": "res://assets/ui/icon_sign_arrow.png"
+  },
+  "item_pencil": {
+    "id": "item_pencil",
+    "name": "Карандаш",
+    "description": "Простой гранёный деревянный карандаш. Подойдёт, чтобы перемотать кассету.",
+    "icon": "res://assets/ui/icon_pencil.png"
+  },
+  "item_battery": {
+    "id": "item_battery",
+    "name": "Батарейка AA",
+    "description": "Пальчиковая батарейка для мелкой техники.",
+    "icon": "res://assets/ui/icon_battery.png"
+  },
+  "item_car_keys": {
+    "id": "item_car_keys",
+    "name": "Ключи от машины",
+    "description": "Ключ зажигания от седана.",
+    "icon": "res://assets/ui/icon_car_keys.png"
+  },
+  "item_screwdriver": {
+    "id": "item_screwdriver",
+    "name": "Отвёртка",
+    "description": "Короткая плоская отвёртка с рифлёной ручкой.",
+    "icon": "res://assets/ui/icon_screwdriver.png"
+  },
+  "item_fuse": {
+    "id": "item_fuse",
+    "name": "Предохранитель",
+    "description": "Запасной автомобильный флажковый предохранитель с целой дужкой.",
+    "icon": "res://assets/ui/icon_fuse.png"
+  },
+  "item_locker_key": {
+    "id": "item_locker_key",
+    "name": "Ключик с солнышком",
+    "description": "Маленький латунный ключик от детского шкафчика с гравировкой солнца.",
+    "icon": "res://assets/ui/icon_locker_key.png"
+  },
+  "item_panel_key": {
+    "id": "item_panel_key",
+    "name": "Ключ от щитка",
+    "description": "Треугольный металлический ключ от распределительного электрощитка.",
+    "icon": "res://assets/ui/icon_panel_key.png"
+  }
+}

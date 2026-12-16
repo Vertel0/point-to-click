@@ -1,0 +1,64 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/core/LocationBase.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/locations/Mini23_Yard.gd" id="2_m23"]
+[ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
+
+[node name="Mini23_Yard" instance=ExtResource("1_base")]
+script = ExtResource("2_m23")
+location_id = "Mini23_Yard"
+ambient_file = "amb_rain_yard.ogg"
+allowed_walls = Array[int]([0, 1])
+
+[node name="obj_mini23_umbrella" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 700.0
+offset_right = 680.0
+offset_bottom = 880.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_mini23_umbrella"
+state_textures = {
+"default": "res://assets/objects/obj_mini23_umbrella_normal.png",
+"scary": "res://assets/objects/obj_mini23_umbrella_scary.png"
+}
+
+[node name="obj_mini23_juice" type="TextureButton" parent="Walls/Wall_N"]
+layout_mode = 0
+offset_left = 760.0
+offset_top = 760.0
+offset_right = 980.0
+offset_bottom = 900.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_mini23_juice"
+state_textures = {
+"default": "res://assets/objects/obj_mini23_juice_normal.png",
+"scary": "res://assets/objects/obj_mini23_juice_scary.png"
+}
+
+[node name="obj_mini23_window" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 160.0
+offset_right = 1200.0
+offset_bottom = 620.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_mini23_window"
+state_textures = {
+"default": "res://assets/objects/obj_mini23_window_normal.png",
+"scary": "res://assets/objects/obj_mini23_window_scary.png"
+}
+sfx_on_click = "sfx_glass_wipe.wav"
+
+[node name="obj_mini23_door" type="TextureButton" parent="Walls/Wall_E"]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 620.0
+offset_right = 1420.0
+offset_bottom = 780.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_mini23_door"
+required_item = "item_car_keys"
+consume_item = false
+sfx_on_click = "sfx_car_unlock.wav"
+hint_locked = "Машина заперта. Нужно выбрать ключи от машины."

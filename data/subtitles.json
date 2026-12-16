@@ -1,0 +1,282 @@
+{
+  "vo_loc1_doc_01": {
+    "speaker": "Голос",
+    "text": "Слышишь меня? Не закрывай глаза. Найди стол.",
+    "color": "#DCE8F5",
+    "duration": 3.5,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc1_doc_01.wav"
+  },
+  "vo_loc1_doc_02": {
+    "speaker": "Голос",
+    "text": "Хорошо. Продолжаем.",
+    "color": "#DCE8F5",
+    "duration": 2.2,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc1_doc_02.wav"
+  },
+  "vo_loc1_doc_03": {
+    "speaker": "Голос",
+    "text": "Покажи мячик.",
+    "color": "#DCE8F5",
+    "duration": 2.2,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc1_doc_03.wav"
+  },
+  "vo_loc1_doc_04": {
+    "speaker": "Голос",
+    "text": "Хорошо. Двигаемся дальше.",
+    "color": "#DCE8F5",
+    "duration": 2.4,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc1_doc_04.wav"
+  },
+  "vo_loc1_alex_drain": {
+    "speaker": "Алексей",
+    "text": "Слишком глубоко, пальцы не достают.",
+    "color": "#E6DFD3",
+    "duration": 2.6,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_loc1_alex_drain.wav"
+  },
+  "vo_loc1_anna_phone": {
+    "speaker": "Анна (телефон)",
+    "text": "…Садовая, дом 14… не забудь ключи… код 4815…",
+    "color": "#B8C7D9",
+    "duration": 3.8,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc1_anna_phone.wav"
+  },
+  "vo_loc1_alex_loop": {
+    "speaker": "Алексей",
+    "text": "Я снова здесь… я хожу кругами.",
+    "color": "#E6DFD3",
+    "duration": 2.6,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_loc1_alex_loop.wav"
+  },
+  "vo_loc1_alex_box1": {
+    "speaker": "Алексей",
+    "text": "Мои часы… стрелки остановились на 21:47.",
+    "color": "#E6DFD3",
+    "duration": 3.0,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_loc1_alex_box1.wav"
+  },
+  "vo_mini12_alex_01": {
+    "speaker": "Алексей",
+    "text": "Алексей Морозов… это моё имя.",
+    "color": "#E6DFD3",
+    "duration": 2.6,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_mini12_alex_01.wav"
+  },
+  "vo_mini12_doc_01": {
+    "speaker": "Голос",
+    "text": "Чувствуешь онемение в руке? Не спеши. Пошевели пальцами… вот так, хорошо.",
+    "color": "#DCE8F5",
+    "duration": 4.2,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_mini12_doc_01.wav"
+  },
+  "vo_loc2_alex_01": {
+    "speaker": "Алексей",
+    "text": "Лиза… моя дочь… где она?",
+    "color": "#E6DFD3",
+    "duration": 2.8,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_loc2_alex_01.wav"
+  },
+  "vo_loc2_doc_01": {
+    "speaker": "Голос",
+    "text": "Не отвлекайся. Где бабочка?",
+    "color": "#DCE8F5",
+    "duration": 2.5,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc2_doc_01.wav"
+  },
+  "vo_loc2_doc_02": {
+    "speaker": "Голос",
+    "text": "Открой верхний ящик стола. Запомни, что [белый шум] в коробке. Не забывай.",
+    "color": "#DCE8F5",
+    "duration": 4.5,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc2_doc_02.wav"
+  },
+  "vo_loc2_teacher_msg": {
+    "speaker": "Воспитатель (автоответчик)",
+    "text": "Алексей, вы где? Садик «Солнышко» уже закрывается, все разошлись…",
+    "color": "#B8C7D9",
+    "duration": 4.2,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc2_teacher_msg.wav"
+  },
+  "vo_mini23_alex_01": {
+    "speaker": "Алексей",
+    "text": "Что это было?.. Только что здесь был детский зонтик…",
+    "color": "#E6DFD3",
+    "duration": 3.2,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_mini23_alex_01.wav"
+  },
+  "vo_loc3_doc_01": {
+    "speaker": "Голос",
+    "text": "Не смотри на свет, смотри на дорогу. Назови предмет.",
+    "color": "#DCE8F5",
+    "duration": 3.4,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc3_doc_01.wav"
+  },
+  "vo_loc3_radio_01": {
+    "speaker": "Радио (шёпот)",
+    "text": "Ты отвлёкся… Ты не смотрел налево…",
+    "color": "#D96B6B",
+    "duration": 3.2,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc3_radio_01.wav"
+  },
+  "vo_loc3_alex_glovebox": {
+    "speaker": "Алексей",
+    "text": "Бардачок заклинило… нужно поддеть чем-нибудь плоским.",
+    "color": "#E6DFD3",
+    "duration": 3.0,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_loc3_alex_glovebox.wav"
+  },
+  "vo_loc3_radio_02": {
+    "speaker": "Радио (шёпот)",
+    "text": "Зачем ты прячешь в коробке осколок лобового стекла? Им можно порезаться.",
+    "color": "#D96B6B",
+    "duration": 4.2,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc3_radio_02.wav"
+  },
+  "vo_loc3_alex_burn": {
+    "speaker": "Алексей",
+    "text": "Странно… в салоне пахнет жжёным проводом. Проводка коротит?",
+    "color": "#E6DFD3",
+    "duration": 3.4,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_loc3_alex_burn.wav"
+  },
+  "vo_mini34_alex_01": {
+    "speaker": "Алексей",
+    "text": "Это… э-э… место для маленьких… я забыл слово.",
+    "color": "#E6DFD3",
+    "duration": 3.5,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_mini34_alex_01.wav"
+  },
+  "vo_loc4_doc_01": {
+    "speaker": "Голос",
+    "text": "Держись. Ты теряешь её, сосредоточься! Покажи часы.",
+    "color": "#DCE8F5",
+    "duration": 3.6,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc4_doc_01.wav"
+  },
+  "vo_mini45_alex_01": {
+    "speaker": "Алексей",
+    "text": "Нет… это не моя… удар пришёлся слева…",
+    "color": "#E6DFD3",
+    "duration": 3.2,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_mini45_alex_01.wav"
+  },
+  "vo_loc5_liza_01": {
+    "speaker": "Лиза",
+    "text": "Пап, мы уже почти дома? Ты нашёл его?",
+    "color": "#F5C542",
+    "duration": 3.0,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_loc5_liza_01.wav"
+  },
+  "vo_loc5_doc_01": {
+    "speaker": "Голос",
+    "text": "Последняя… держись. Назови предмет.",
+    "color": "#DCE8F5",
+    "duration": 3.0,
+    "bus": "VO_Doctor_Muffled",
+    "file": "res://assets/audio/vo/vo_loc5_doc_01.wav"
+  },
+  "vo_loc6_assist_01": {
+    "speaker": "Ассистент",
+    "text": "Речевой тест закрыли, карточки убираю.",
+    "color": "#9FC5E8",
+    "duration": 3.2,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_loc6_assist_01.wav"
+  },
+  "vo_loc6_assist_02": {
+    "speaker": "Ассистент",
+    "text": "Пульс 72, коагулятор выключила, давление стабильное.",
+    "color": "#9FC5E8",
+    "duration": 3.8,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_loc6_assist_02.wav"
+  },
+  "vo_loc6_doc_01": {
+    "speaker": "Доктор Орлов",
+    "text": "Так, тут край зрительной коры, левое поле выпадает — и речевая рядом. Отступаю на миллиметр.",
+    "color": "#DCE8F5",
+    "duration": 4.5,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_loc6_doc_01.wav"
+  },
+  "vo_loc6_nurse_01": {
+    "speaker": "Медсестра",
+    "text": "Доктор, из приёмного передали: с девочкой всё чисто — ни сотрясения, ни переломов, только испугалась. Уже сидит с мамой в коридоре.",
+    "color": "#A8E6CF",
+    "duration": 5.0,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_loc6_nurse_01.wav"
+  },
+  "vo_loc6_doc_02": {
+    "speaker": "Доктор Орлов",
+    "text": "Слышал, Алексей? С Лизой всё в порядке, ты успел вывернуть руль на себя. А вот тебя мы собираем уже третий час. Мне нужно убедиться, что долговременная память цела. В самом начале я просил тебя вспомнить, что дочка положила тебе в коробку перед поездкой. Назови это.",
+    "color": "#DCE8F5",
+    "duration": 9.0,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_loc6_doc_02.wav"
+  },
+  "vo_end_bad_doc_01": {
+    "speaker": "Доктор Орлов",
+    "text": "Он путает… конфабуляция… кора повреждена… пульс падает, закрываем.",
+    "color": "#DCE8F5",
+    "duration": 4.2,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_end_bad_doc_01.wav"
+  },
+  "vo_end_bad_doc_02": {
+    "speaker": "Врач",
+    "text": "К сожалению, он в вегетативном состоянии, ничего не слышит и не чувствует.",
+    "color": "#DCE8F5",
+    "duration": 4.2,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_end_bad_doc_02.wav"
+  },
+  "vo_end_bad_liza_01": {
+    "speaker": "Лиза",
+    "text": "Пап… я принесла его обратно. Чтобы ты не боялся в темноте.",
+    "color": "#F5C542",
+    "duration": 4.2,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_end_bad_liza_01.wav"
+  },
+  "vo_end_good_doc_01": {
+    "speaker": "Доктор Орлов",
+    "text": "Молодец, Алексей. Память чистая. Заканчиваем.",
+    "color": "#DCE8F5",
+    "duration": 3.2,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_end_good_doc_01.wav"
+  },
+  "vo_end_good_liza_01": {
+    "speaker": "Лиза",
+    "text": "Папа!",
+    "color": "#F5C542",
+    "duration": 2.0,
+    "bus": "VO_Clean",
+    "file": "res://assets/audio/vo/vo_end_good_liza_01.wav"
+  }
+}
