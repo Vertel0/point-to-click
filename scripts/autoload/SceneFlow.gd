@@ -38,6 +38,8 @@ func transition_to(scene_path: String, fade_color: Color = Color.BLACK, duration
 	if has_node("/root/GlitchManager"):
 		GlitchManager.set_numb_cursor(false)
 		GlitchManager.set_paralysis(false)
+		GlitchManager.clear_aphasia()
+		GlitchManager.clear_beep_glitch()
 
 	var err := get_tree().change_scene_to_file(resolved)
 	if err != OK:

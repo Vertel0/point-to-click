@@ -66,10 +66,10 @@ state_textures = {
 
 [node name="obj_box6_craft" type="TextureButton" parent="Walls/Wall_E"]
 layout_mode = 0
-offset_left = 1240.0
-offset_top = 610.0
-offset_right = 1420.0
-offset_bottom = 750.0
+offset_left = 1235.0
+offset_top = 648.0
+offset_right = 1415.0
+offset_bottom = 788.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_box6_craft"
 state_textures = {

@@ -1,9 +1,49 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/locations/End_Good.gd" id="1_eg"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/bg_end_good_ward.png" id="2_bg"]
 [ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
 [ext_resource type="Texture2D" path="res://assets/objects/obj_end_good_anna_liza.png" id="4_al"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+bg_color = Color(0.06, 0.065, 0.08, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.86, 0.56, 0.78)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.08, 0.085, 0.10, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.89, 0.78, 0.85)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.24, 0.20, 0.12, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.82, 0.36, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="End_Good" type="Control"]
 layout_mode = 3
@@ -51,12 +91,13 @@ state_textures = {
 
 [node name="PromptLabel" type="Label" parent="."]
 layout_mode = 0
-offset_left = 560.0
-offset_top = 100.0
-offset_right = 1360.0
-offset_bottom = 160.0
-theme_override_colors/font_color = Color(0.14, 0.11, 0.06, 1)
-theme_override_font_sizes/font_size = 32
+offset_left = 600.0
+offset_top = 920.0
+offset_right = 1320.0
+offset_bottom = 984.0
+theme_override_colors/font_color = Color(0.97, 0.92, 0.80, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_prompt")
 text = "Кликни, чтобы пошевелить пальцами"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -64,27 +105,37 @@ vertical_alignment = 1
 [node name="CreditsPanel" type="VBoxContainer" parent="."]
 visible = false
 layout_mode = 0
-offset_left = 60.0
-offset_top = 80.0
-offset_right = 700.0
-offset_bottom = 380.0
-theme_override_constants/separation = 20
+offset_left = 72.0
+offset_top = 88.0
+offset_right = 760.0
+offset_bottom = 360.0
+theme_override_constants/separation = 16
 
 [node name="EndingTitle" type="Label" parent="CreditsPanel"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.22, 0.18, 0.1, 1)
-theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(0.98, 0.90, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.04, 0.95)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 44
 text = "Хорошая концовка: «Я здесь»"
 
 [node name="EndingSub" type="Label" parent="CreditsPanel"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.22, 0.18, 0.1, 1)
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.04, 0.95)
+theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 24
 text = "Память чиста. Лиза и Анна рядом."
 
 [node name="BtnMenu" type="Button" parent="CreditsPanel"]
-custom_minimum_size = Vector2(300, 64)
+custom_minimum_size = Vector2(280, 58)
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 24
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+theme_override_colors/font_hover_color = Color(0.98, 0.82, 0.36, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
 text = "В главное меню"

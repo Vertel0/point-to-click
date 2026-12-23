@@ -3,16 +3,22 @@
 [ext_resource type="Script" path="res://scripts/locations/Loc6_OperatingRoom.gd" id="1_loc6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sterile"]
-bg_color = Color(0.92, 0.96, 0.98, 0.92)
+bg_color = Color(0.065, 0.08, 0.105, 0.90)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.2, 0.35, 0.45, 0.9)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+border_color = Color(0.90, 0.86, 0.76, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 26.0
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 20
 
 [node name="Loc6_OperatingRoom" type="Control"]
 layout_mode = 3
@@ -46,10 +52,10 @@ expand_mode = 1
 [node name="ChoicePanel" type="PanelContainer" parent="."]
 visible = false
 layout_mode = 0
-offset_left = 270.0
-offset_top = 320.0
-offset_right = 1650.0
-offset_bottom = 760.0
+offset_left = 240.0
+offset_top = 535.0
+offset_right = 1680.0
+offset_bottom = 985.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_sterile")
 
 [node name="VBox" type="VBoxContainer" parent="ChoicePanel"]
@@ -58,7 +64,7 @@ theme_override_constants/separation = 20
 
 [node name="HeaderLabel" type="Label" parent="ChoicePanel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.08, 0.14, 0.2, 1)
+theme_override_colors/font_color = Color(0.96, 0.86, 0.52, 1)
 theme_override_font_sizes/font_size = 28
 text = "Что дочка положила тебе в коробку перед поездкой?"
 horizontal_alignment = 1
@@ -66,6 +72,6 @@ horizontal_alignment = 1
 [node name="ChoiceGrid" type="GridContainer" parent="ChoicePanel/VBox"]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 18
 columns = 4

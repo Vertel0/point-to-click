@@ -57,10 +57,10 @@ sfx_on_click = "sfx_radio_static.wav"
 
 [node name="obj_loc3_glovebox" type="TextureButton" parent="Walls/Wall_E"]
 layout_mode = 0
-offset_left = 460.0
-offset_top = 410.0
-offset_right = 920.0
-offset_bottom = 630.0
+offset_left = 445.0
+offset_top = 375.0
+offset_right = 820.0
+offset_bottom = 595.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_loc3_glovebox"
 state_textures = {
@@ -75,10 +75,10 @@ sfx_on_click = "sfx_glovebox_open.wav"
 [node name="obj_box4_glovebox" type="TextureButton" parent="Walls/Wall_E"]
 visible = false
 layout_mode = 0
-offset_left = 540.0
-offset_top = 450.0
-offset_right = 740.0
-offset_bottom = 600.0
+offset_left = 535.0
+offset_top = 420.0
+offset_right = 710.0
+offset_bottom = 560.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_box4_glovebox"
 state_textures = {
@@ -91,10 +91,10 @@ box_id = "box_4"
 
 [node name="obj_loc3_fuse" type="TextureButton" parent="Walls/Wall_E"]
 layout_mode = 0
-offset_left = 430.0
-offset_top = 790.0
-offset_right = 510.0
-offset_bottom = 860.0
+offset_left = 575.0
+offset_top = 865.0
+offset_right = 655.0
+offset_bottom = 940.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_loc3_fuse"
 state_textures = {

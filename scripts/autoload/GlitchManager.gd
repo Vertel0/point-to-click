@@ -133,9 +133,21 @@ func trigger_beep_glitch(duration: float = 0.25) -> void:
 func trigger_aphasia(duration: float = 3.5) -> void:
 	aphasia_active = true
 	_aphasia_rect.visible = true
-	_set_shader_param(_aphasia_rect, "blur_amount", 0.9)
+	_set_shader_param(_aphasia_rect, "blur_amount", 0.72)
 	SubtitleManager.refresh_aphasia_state()
 	_aphasia_timer.start(max(0.2, duration))
+
+
+func clear_aphasia() -> void:
+	_aphasia_timer.stop()
+	if aphasia_active or _aphasia_rect.visible:
+		_on_aphasia_end()
+
+
+func clear_beep_glitch() -> void:
+	_beep_timer.stop()
+	if _glitch_rect.visible:
+		_on_beep_end()
 
 
 func set_left_hemifield(intensity: float) -> void:

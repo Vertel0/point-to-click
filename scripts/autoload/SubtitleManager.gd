@@ -4,9 +4,10 @@ var _lines: Dictionary = {}
 var _panel: PanelContainer
 var _label: RichTextLabel
 var _hide_timer: Timer
+var _fade_tween: Tween
 var _current_speaker: String = ""
 var _current_text: String = ""
-var _current_color: String = "#DCE8F5"
+var _current_color: String = "#F2EAD8"
 var _aphasia_tick: float = 0.0
 
 const GLYPHS := "#%@*?!~+=§&№"
@@ -27,18 +28,25 @@ func _load_subtitles() -> void:
 
 
 func _build_ui() -> void:
+	# Rusty Lake style top atmospheric caption strip — never obstructs floor puzzles or inventory!
 	_panel = PanelContainer.new()
 	_panel.name = "SubtitlePanel"
-	_panel.position = Vector2(180, 850)
-	_panel.size = Vector2(1560, 80)
+	_panel.position = Vector2(310, 18)
+	_panel.size = Vector2(1300, 62)
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.visible = false
+	_panel.modulate.a = 0.0
 
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(10.0 / 255.0, 10.0 / 255.0, 14.0 / 255.0, 0.84)
-	sb.set_corner_radius_all(8)
-	sb.content_margin_left = 24
-	sb.content_margin_right = 24
+	sb.bg_color = Color(0.055, 0.06, 0.075, 0.88)
+	sb.border_width_left = 1
+	sb.border_width_top = 1
+	sb.border_width_right = 1
+	sb.border_width_bottom = 2
+	sb.border_color = Color(0.90, 0.86, 0.76, 0.42)
+	sb.set_corner_radius_all(4)
+	sb.content_margin_left = 28
+	sb.content_margin_right = 28
 	sb.content_margin_top = 12
 	sb.content_margin_bottom = 12
 	_panel.add_theme_stylebox_override("panel", sb)
@@ -48,8 +56,9 @@ func _build_ui() -> void:
 	_label.fit_content = true
 	_label.scroll_active = false
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_label.add_theme_font_size_override("normal_font_size", 26)
-	_label.add_theme_font_size_override("bold_font_size", 26)
+	_label.add_theme_font_size_override("normal_font_size", 24)
+	_label.add_theme_font_size_override("bold_font_size", 24)
+	_label.add_theme_color_override("default_color", Color(0.95, 0.93, 0.88, 1.0))
 	_panel.add_child(_label)
 	add_child(_panel)
 
@@ -95,7 +104,11 @@ func show_custom(speaker: String, text: String, color_hex: String = "#DCE8F5", d
 	var scrambled := has_node("/root/GlitchManager") and GlitchManager.aphasia_active
 	_render_text(scrambled)
 	_panel.visible = true
-	_hide_timer.start(max(1.2, duration))
+	if _fade_tween and _fade_tween.is_valid():
+		_fade_tween.kill()
+	_fade_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_fade_tween.tween_property(_panel, "modulate:a", 1.0, 0.16)
+	_hide_timer.start(max(1.4, duration))
 
 
 func refresh_aphasia_state() -> void:
@@ -106,6 +119,9 @@ func refresh_aphasia_state() -> void:
 
 func hide_immediately() -> void:
 	_hide_timer.stop()
+	if _fade_tween and _fade_tween.is_valid():
+		_fade_tween.kill()
+	_panel.modulate.a = 0.0
 	_panel.visible = false
 
 
@@ -130,4 +146,8 @@ func _scramble(src: String) -> String:
 
 
 func _on_hide_timeout() -> void:
-	_panel.visible = false
+	if _fade_tween and _fade_tween.is_valid():
+		_fade_tween.kill()
+	_fade_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_fade_tween.tween_property(_panel, "modulate:a", 0.0, 0.22)
+	_fade_tween.tween_callback(func(): _panel.visible = false)

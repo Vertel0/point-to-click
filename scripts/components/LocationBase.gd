@@ -16,6 +16,8 @@ extends Control
 @onready var box_popup: Control = $Popups/BoxInspectPopup
 
 var _walls: Array[Control] = []
+var _turn_tween: Tween
+var _last_turn_dir: int = 1
 
 
 func _ready() -> void:
@@ -66,6 +68,7 @@ func step_wall(delta_dir: int) -> void:
 	if idx == -1:
 		idx = 0
 	var next_idx := posmod(idx + delta_dir, allowed_walls.size())
+	_last_turn_dir = 1 if delta_dir >= 0 else -1
 	AudioManager.play_sfx("sfx_turn_step.wav", -3.0)
 	set_wall(allowed_walls[next_idx], false)
 
@@ -75,10 +78,38 @@ func set_wall(wall_index: int, silent: bool = false) -> void:
 	for i in range(_walls.size()):
 		if _walls[i]:
 			_walls[i].visible = (i == wall_index)
+			_walls[i].position = Vector2.ZERO
+			_walls[i].modulate = Color.WHITE
+
 	hud.update_wall_badge(wall_index, allowed_walls.size() > 1)
-	if not silent:
-		pass
+
+	# Snappy Rusty Lake directional slide + crisp fade-in when turning between walls
+	if not silent and wall_index >= 0 and wall_index < _walls.size() and _walls[wall_index]:
+		var active_wall := _walls[wall_index]
+		if _turn_tween and _turn_tween.is_valid():
+			_turn_tween.kill()
+		active_wall.position = Vector2(36.0 * _last_turn_dir, 0.0)
+		active_wall.modulate = Color(0.82, 0.82, 0.85, 1.0)
+		_turn_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_turn_tween.tween_property(active_wall, "position", Vector2.ZERO, 0.14)
+		_turn_tween.tween_property(active_wall, "modulate", Color.WHITE, 0.14)
+
 	_on_wall_entered(wall_index)
+
+
+func animate_pickup(hotspot: Control) -> void:
+	if not is_instance_valid(hotspot):
+		return
+	hotspot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	tw.tween_property(hotspot, "scale", hotspot.scale * 1.18, 0.16)
+	tw.tween_property(hotspot, "position:y", hotspot.position.y - 26.0, 0.18)
+	tw.tween_property(hotspot, "modulate:a", 0.0, 0.18)
+	tw.chain().tween_callback(func():
+		if is_instance_valid(hotspot):
+			hotspot.visible = false
+			hotspot.modulate.a = 1.0
+	)
 
 
 func open_box_hotspot(hotspot: Hotspot) -> void:
@@ -94,7 +125,7 @@ func open_box_hotspot(hotspot: Hotspot) -> void:
 
 	if bool(box_data.get("is_fake", true)):
 		AudioManager.play_sfx(sfx_open)
-		GlitchManager.trigger_beep_glitch(0.25)
+		GlitchManager.trigger_beep_glitch(0.20)
 	else:
 		# Коробка №7 (ИСТИНА): БЕЗ писка, БЕЗ глитча, тишина, восстановление зрения, тепло
 		AudioManager.fade_out_ambient(0.6)

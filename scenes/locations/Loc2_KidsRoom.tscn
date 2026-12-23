@@ -1,8 +1,32 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/core/LocationBase.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/locations/Loc2_KidsRoom.gd" id="2_kr"]
 [ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back"]
+bg_color = Color(0.06, 0.065, 0.08, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.87, 0.76, 0.78)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_hover"]
+bg_color = Color(0.22, 0.19, 0.12, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.82, 0.36, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="Loc2_KidsRoom" instance=ExtResource("1_base")]
 script = ExtResource("2_kr")
@@ -129,21 +153,27 @@ sfx_on_click = "sfx_paper_rustle.wav"
 [node name="obj_loc2_latch_key_floor" type="TextureButton" parent="Walls/Wall_N"]
 visible = false
 layout_mode = 0
-offset_left = 1016.0
-offset_top = 810.0
-offset_right = 1112.0
-offset_bottom = 898.0
+offset_left = 1020.0
+offset_top = 805.0
+offset_right = 1110.0
+offset_bottom = 895.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_loc2_latch_key_floor"
 
 [node name="BtnBackHome" type="Button" parent="Walls/Wall_N"]
 layout_mode = 0
-offset_left = 36.0
-offset_top = 36.0
-offset_right = 320.0
-offset_bottom = 92.0
-theme_override_font_sizes/font_size = 22
-text = "← Назад в квартиру"
+offset_left = 38.0
+offset_top = 28.0
+offset_right = 300.0
+offset_bottom = 78.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_colors/font_hover_color = Color(0.98, 0.84, 0.42, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_back")
+theme_override_styles/hover = SubResource("StyleBoxFlat_back_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_back_hover")
+text = "◀ Назад в квартиру"
 
 [node name="InputBlocker" type="ColorRect" parent="Walls/Wall_N"]
 visible = false

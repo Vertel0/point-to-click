@@ -1,6 +1,30 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/locations/End_Bad.gd" id="1_eb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.08, 0.085, 0.10, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.87, 0.76, 0.85)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.28, 0.14, 0.14, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.56, 0.48, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="End_Bad" type="Control"]
 layout_mode = 3
@@ -23,30 +47,41 @@ expand_mode = 1
 [node name="CreditsPanel" type="VBoxContainer" parent="."]
 visible = false
 layout_mode = 0
-offset_left = 560.0
+offset_left = 500.0
 offset_top = 340.0
-offset_right = 1360.0
+offset_right = 1420.0
 offset_bottom = 740.0
 theme_override_constants/separation = 24
 alignment = 1
 
 [node name="EndingTitle" type="Label" parent="CreditsPanel"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.42, 0.42, 1)
+theme_override_colors/font_color = Color(0.92, 0.44, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.04, 0.96)
+theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 48
 text = "Плохая концовка: «Запертый»"
 horizontal_alignment = 1
 
 [node name="EndingSub" type="Label" parent="CreditsPanel"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.90, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.04, 0.95)
+theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 24
 text = "Подсказка: вспомни правило писка и найди жёлтого журавлика в шкафчике Лизы."
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="BtnRetry" type="Button" parent="CreditsPanel"]
-custom_minimum_size = Vector2(320, 68)
+custom_minimum_size = Vector2(320, 64)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 26
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_colors/font_hover_color = Color(0.98, 0.80, 0.46, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
 text = "Попробовать снова"

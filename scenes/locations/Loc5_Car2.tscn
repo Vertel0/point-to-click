@@ -1,9 +1,25 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/core/LocationBase.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/locations/Loc5_Car2.gd" id="2_loc5"]
 [ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
 [ext_resource type="Texture2D" path="res://assets/objects/obj_loc5_headlights.png" id="4_hl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_steer"]
+bg_color = Color(0.14, 0.04, 0.04, 0.90)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.98, 0.80, 0.32, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
 
 [node name="Loc5_Car2" instance=ExtResource("1_base")]
 script = ExtResource("2_loc5")
@@ -51,15 +67,15 @@ state_textures = {
 [node name="SteerPrompt" type="Label" parent="Walls/Wall_N"]
 visible = false
 layout_mode = 0
-offset_left = 360.0
-offset_top = 500.0
-offset_right = 940.0
-offset_bottom = 570.0
-theme_override_colors/font_color = Color(0.960784, 0.772549, 0.258824, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 38
-text = ">>> ВЫВЕРНУТЬ ВПРАВО! <<<"
+offset_left = 350.0
+offset_top = 490.0
+offset_right = 910.0
+offset_bottom = 562.0
+pivot_offset = Vector2(280, 36)
+theme_override_colors/font_color = Color(0.98, 0.88, 0.44, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_steer")
+text = "ВЫВЕРНИ РУЛЬ ВПРАВО ▶"
 horizontal_alignment = 1
 vertical_alignment = 1
 

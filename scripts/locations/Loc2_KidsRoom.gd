@@ -125,6 +125,10 @@ func _on_slot_clicked(idx: int) -> void:
 	_save_slot_flag(idx, selected)
 	AudioManager.play_sfx("sfx_toy_place.wav")
 	_refresh_slot(idx)
+	var slot_btn := slot_nodes[idx]
+	slot_btn.scale = Vector2(0.76, 0.76)
+	var pop := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	pop.tween_property(slot_btn, "scale", Vector2.ONE, 0.22)
 
 	_check_order()
 
@@ -154,6 +158,12 @@ func _trigger_shatter_reveal() -> void:
 	$Walls/Wall_N.add_child(flash)
 
 	AudioManager.play_sfx("sfx_toy_fall_shatter.wav")
+	var wall_node := $Walls/Wall_N
+	var shake := create_tween()
+	shake.tween_property(wall_node, "position", Vector2(-12, 8), 0.05)
+	shake.tween_property(wall_node, "position", Vector2(12, -6), 0.06)
+	shake.tween_property(wall_node, "position", Vector2(-8, 4), 0.06)
+	shake.tween_property(wall_node, "position", Vector2.ZERO, 0.08)
 	var tw := create_tween()
 	tw.tween_property(flash, "color:a", 0.55, 0.12)
 	tw.tween_property(flash, "color:a", 0.0, 0.15)
@@ -175,6 +185,9 @@ func _trigger_shatter_reveal() -> void:
 
 	flash.queue_free()
 	obj_latch_key.visible = true
+	obj_latch_key.scale = Vector2(0.7, 0.7)
+	var key_pop := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	key_pop.tween_property(obj_latch_key, "scale", Vector2.ONE, 0.28)
 	input_blocker.visible = false
 	SubtitleManager.show_custom("Алексей", "Домик разбился... На полу красная краска и какой-то ключ...", "#E6DFD3", 3.0)
 

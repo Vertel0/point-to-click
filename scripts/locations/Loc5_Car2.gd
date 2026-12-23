@@ -46,6 +46,11 @@ func _on_location_ready() -> void:
 	obj_mirror.hotspot_activated.connect(_on_mirror)
 	obj_wheel.hotspot_activated.connect(_on_wheel)
 
+	# Gentle Rusty Lake breathing animation for Liza
+	var breathe := create_tween().set_loops().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	breathe.tween_property(obj_liza, "scale", Vector2(1.0, 1.014), 2.4)
+	breathe.tween_property(obj_liza, "scale", Vector2.ONE, 2.4)
+
 
 func _update_wall_e_background() -> void:
 	var show_card := GameState.get_flag("loc5_talked_liza") and not GameState.get_flag("card_6_found")
@@ -81,7 +86,13 @@ func _on_mirror(_h: Hotspot, _u: String) -> void:
 
 	_climax_started = true
 	obj_headlights.visible = true
+	obj_headlights.modulate.a = 0.0
+	var hl_tw := create_tween()
+	hl_tw.tween_property(obj_headlights, "modulate:a", 0.88, 0.35)
 	steer_prompt.visible = true
+	var pulse := create_tween().set_loops().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pulse.tween_property(steer_prompt, "scale", Vector2(1.06, 1.06), 0.28)
+	pulse.tween_property(steer_prompt, "scale", Vector2.ONE, 0.28)
 	AudioManager.play_sfx("sfx_brakes_screech.wav")
 	await get_tree().create_timer(3.0).timeout
 	if is_inside_tree() and not _crash_triggered:

@@ -1,8 +1,32 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/core/LocationBase.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/locations/Mini12_Entrance.gd" id="2_m12"]
 [ext_resource type="Script" path="res://scripts/components/Hotspot.gd" id="3_hs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back"]
+bg_color = Color(0.06, 0.065, 0.08, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.87, 0.76, 0.75)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_hover"]
+bg_color = Color(0.22, 0.19, 0.12, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.82, 0.36, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="Mini12_Entrance" instance=ExtResource("1_base")]
 script = ExtResource("2_m12")
@@ -38,12 +62,18 @@ state_textures = {
 
 [node name="BtnBackToStreet" type="Button" parent="Walls/Wall_N"]
 layout_mode = 0
-offset_left = 24.0
-offset_top = 80.0
-offset_right = 244.0
-offset_bottom = 124.0
+offset_left = 38.0
+offset_top = 74.0
+offset_right = 262.0
+offset_bottom = 120.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.94, 0.91, 0.84, 1)
+theme_override_colors/font_hover_color = Color(0.98, 0.84, 0.42, 1)
 theme_override_font_sizes/font_size = 18
-text = "← Назад на улицу"
+theme_override_styles/normal = SubResource("StyleBoxFlat_back")
+theme_override_styles/hover = SubResource("StyleBoxFlat_back_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_back_hover")
+text = "◀ Назад на улицу"
 
 [node name="obj_mini12_lock" type="TextureButton" parent="Walls/Wall_E"]
 layout_mode = 0

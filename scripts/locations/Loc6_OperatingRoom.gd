@@ -87,7 +87,10 @@ func _run_stop_motion_sequence() -> void:
 
 	if is_inside_tree():
 		GlitchManager.set_left_hemifield(0.0)
+		choice_panel.modulate.a = 0.0
 		choice_panel.visible = true
+		var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tw.tween_property(choice_panel, "modulate:a", 1.0, 0.35)
 
 
 func _build_choice_grid() -> void:
@@ -108,14 +111,14 @@ func _build_choice_grid() -> void:
 		btn.add_theme_constant_override("icon_max_width", 96)
 		btn.add_theme_color_override("font_color", Color(0.92, 0.95, 0.98, 1.0))
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.14, 0.18, 0.24, 0.96)
-		sb.set_corner_radius_all(8)
+		sb.bg_color = Color(0.11, 0.125, 0.155, 0.96)
+		sb.set_corner_radius_all(3)
 		sb.set_border_width_all(2)
-		sb.border_color = Color(0.32, 0.44, 0.56, 0.9)
+		sb.border_color = Color(0.88, 0.84, 0.74, 0.72)
 		btn.add_theme_stylebox_override("normal", sb)
 		var sb_hover := sb.duplicate() as StyleBoxFlat
-		sb_hover.bg_color = Color(0.20, 0.27, 0.36, 1.0)
-		sb_hover.border_color = Color(0.96, 0.77, 0.26, 1.0)
+		sb_hover.bg_color = Color(0.24, 0.21, 0.14, 1.0)
+		sb_hover.border_color = Color(0.98, 0.82, 0.36, 1.0)
 		btn.add_theme_stylebox_override("hover", sb_hover)
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

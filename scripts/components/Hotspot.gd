@@ -22,7 +22,6 @@ var _base_position: Vector2 = Vector2.ZERO
 var _base_scale: Vector2 = Vector2.ONE
 var _base_captured: bool = false
 var _hovered: bool = false
-var _has_hover_sprite: bool = false
 var _is_bg_integrated: bool = false
 var _glow_alpha: float = 0.0
 var _hover_tween: Tween
@@ -42,28 +41,36 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	# Мягкое органичное золотистое свечение для зон, врисованных прямо в фон (без прямоугольной рамки)
+	# Clean minimalist Rusty Lake hover gleam for background-integrated zones (subtle ivory corner ticks + soft glint)
 	if _is_bg_integrated and _glow_alpha > 0.01:
+		var a := _glow_alpha
+		var pad := 4.0
+		var corner := clampf(minf(size.x, size.y) * 0.16, 10.0, 22.0)
+		var col := Color(0.96, 0.93, 0.84, 0.58 * a)
+		var w := 2.2
+		# Subtle corner brackets (minimalist hand-drawn inspect feel)
+		draw_line(Vector2(pad, pad), Vector2(pad + corner, pad), col, w, true)
+		draw_line(Vector2(pad, pad), Vector2(pad, pad + corner), col, w, true)
+		draw_line(Vector2(size.x - pad, pad), Vector2(size.x - pad - corner, pad), col, w, true)
+		draw_line(Vector2(size.x - pad, pad), Vector2(size.x - pad, pad + corner), col, w, true)
+		draw_line(Vector2(pad, size.y - pad), Vector2(pad + corner, size.y - pad), col, w, true)
+		draw_line(Vector2(pad, size.y - pad), Vector2(pad, size.y - pad - corner), col, w, true)
+		draw_line(Vector2(size.x - pad, size.y - pad), Vector2(size.x - pad - corner, size.y - pad), col, w, true)
+		draw_line(Vector2(size.x - pad, size.y - pad), Vector2(size.x - pad, size.y - pad - corner), col, w, true)
+		# Delicate warm paper gleam at center
 		var center := size * 0.5
-		var radius := minf(size.x, size.y) * 0.42
-		draw_circle(center, radius, Color(0.960784, 0.772549, 0.258824, 0.08 * _glow_alpha))
-		draw_circle(center, radius * 0.65, Color(0.98, 0.85, 0.45, 0.13 * _glow_alpha))
-		draw_circle(center, radius * 0.30, Color(1.0, 0.94, 0.70, 0.16 * _glow_alpha))
+		var radius := minf(size.x, size.y) * 0.34
+		draw_circle(center, radius, Color(0.98, 0.94, 0.82, 0.07 * a))
 
 
 func apply_state(state_name: String) -> void:
 	current_state = state_name
-	_has_hover_sprite = false
 	texture_hover = null
 
 	if state_textures.has(state_name):
 		var path := str(state_textures[state_name])
 		if not path.is_empty() and ResourceLoader.exists(path):
 			texture_normal = ResourceLoader.load(path)
-			var hover_path := path.get_basename() + "_hover.png"
-			if ResourceLoader.exists(hover_path):
-				texture_hover = ResourceLoader.load(hover_path)
-				_has_hover_sprite = true
 		else:
 			texture_normal = null
 	else:
@@ -94,22 +101,21 @@ func _on_mouse_entered() -> void:
 	if _hover_tween and _hover_tween.is_valid():
 		_hover_tween.kill()
 
-	_hover_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_hover_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if _is_bg_integrated:
-		_hover_tween.tween_method(_set_glow_alpha, _glow_alpha, 1.0, 0.18)
+		_hover_tween.tween_method(_set_glow_alpha, _glow_alpha, 1.0, 0.14)
 	else:
-		var lift := Vector2(0.0, -4.0)
+		var lift := Vector2(0.0, -3.0)
 		var target_scale := _base_scale * 1.035
-		var boost := 1.06 if _has_hover_sprite else 1.14
 		var target_col := Color(
-			_base_modulate.r * boost,
-			_base_modulate.g * boost,
-			_base_modulate.b * boost,
+			minf(_base_modulate.r * 1.12, 1.18),
+			minf(_base_modulate.g * 1.11, 1.18),
+			minf(_base_modulate.b * 1.08, 1.18),
 			_base_modulate.a
 		)
-		_hover_tween.tween_property(self, "position", _base_position + lift, 0.14)
-		_hover_tween.tween_property(self, "scale", target_scale, 0.14)
-		_hover_tween.tween_property(self, "modulate", target_col, 0.14)
+		_hover_tween.tween_property(self, "position", _base_position + lift, 0.13)
+		_hover_tween.tween_property(self, "scale", target_scale, 0.13)
+		_hover_tween.tween_property(self, "modulate", target_col, 0.13)
 
 
 func _on_mouse_exited() -> void:
@@ -117,16 +123,23 @@ func _on_mouse_exited() -> void:
 	if _hover_tween and _hover_tween.is_valid():
 		_hover_tween.kill()
 
-	_hover_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	if _is_bg_integrated:
-		_hover_tween.tween_method(_set_glow_alpha, _glow_alpha, 0.0, 0.16)
+		_hover_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		_hover_tween.tween_method(_set_glow_alpha, _glow_alpha, 0.0, 0.14)
 	elif _base_captured:
-		_hover_tween.tween_property(self, "position", _base_position, 0.16)
-		_hover_tween.tween_property(self, "scale", _base_scale, 0.16)
-		_hover_tween.tween_property(self, "modulate", _base_modulate, 0.16)
+		_hover_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_hover_tween.tween_property(self, "position", _base_position, 0.14)
+		_hover_tween.tween_property(self, "scale", _base_scale, 0.14)
+		_hover_tween.tween_property(self, "modulate", _base_modulate, 0.14)
 
 
 func _on_pressed() -> void:
+	# Subtle tactile Rusty Lake click feedback
+	if not _is_bg_integrated and _base_captured:
+		var punch := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		punch.tween_property(self, "scale", _base_scale * 0.96, 0.05)
+		punch.tween_property(self, "scale", _base_scale * (1.035 if _hovered else 1.0), 0.10)
+
 	var selected := InventoryManager.selected_item_id
 	if not required_flag.is_empty() and not GameState.get_flag(required_flag):
 		if not vo_on_click.is_empty():

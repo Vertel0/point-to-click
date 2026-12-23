@@ -77,7 +77,7 @@ func _on_card_ball(_h: Hotspot, _u: String) -> void:
 
 func _on_wire(_h: Hotspot, _u: String) -> void:
 	InventoryManager.add_item("item_wire")
-	obj_wire.visible = false
+	animate_pickup(obj_wire)
 	SubtitleManager.show_custom("Алексей", "Подобрана стальная проволока с магнитом.", "#E6DFD3", 2.2)
 
 
@@ -111,7 +111,7 @@ func _on_board(_h: Hotspot, _u: String) -> void:
 
 func _on_sign_arrow(_h: Hotspot, _u: String) -> void:
 	InventoryManager.add_item("item_sign_arrow")
-	obj_sign_arrow.visible = false
+	animate_pickup(obj_sign_arrow)
 	SubtitleManager.show_custom("Алексей", "Подобрана табличка-стрелка «Садовая, 14».", "#E6DFD3", 2.4)
 
 

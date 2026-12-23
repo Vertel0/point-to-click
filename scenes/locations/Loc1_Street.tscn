@@ -33,9 +33,9 @@ hotspot_id = "obj_loc1_road"
 [node name="obj_loc1_signpost" type="TextureButton" parent="Walls/Wall_N"]
 layout_mode = 0
 offset_left = 1440.0
-offset_top = 220.0
-offset_right = 1660.0
-offset_bottom = 900.0
+offset_top = 230.0
+offset_right = 1710.0
+offset_bottom = 890.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_loc1_signpost"
 required_item = "item_sign_arrow"
@@ -44,37 +44,26 @@ hint_locked = "Пустой металлический столб. Сорван�
 
 [node name="obj_card_table" type="TextureButton" parent="Walls/Wall_E"]
 layout_mode = 0
-offset_left = 1630.0
-offset_top = 510.0
-offset_right = 1725.0
-offset_bottom = 620.0
+offset_left = 590.0
+offset_top = 638.0
+offset_right = 695.0
+offset_bottom = 756.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_card_table"
 sfx_on_click = "sfx_card_click.wav"
 
 [node name="obj_loc1_wire" type="TextureButton" parent="Walls/Wall_E"]
 layout_mode = 0
-offset_left = 480.0
-offset_top = 740.0
-offset_right = 600.0
-offset_bottom = 830.0
+offset_left = 440.0
+offset_top = 800.0
+offset_right = 565.0
+offset_bottom = 885.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_loc1_wire"
 state_textures = {
 "default": "res://assets/objects/obj_loc1_wire.png"
 }
 sfx_on_click = "sfx_metal_clink.wav"
-
-[node name="obj_card_ball" type="TextureButton" parent="Walls/Wall_S"]
-visible = false
-layout_mode = 0
-offset_left = 855.0
-offset_top = 790.0
-offset_right = 980.0
-offset_bottom = 870.0
-script = ExtResource("3_hs")
-hotspot_id = "obj_card_ball"
-sfx_on_click = "sfx_card_click.wav"
 
 [node name="obj_loc1_payphone" type="TextureButton" parent="Walls/Wall_S"]
 layout_mode = 0
@@ -92,21 +81,32 @@ required_item = "item_coin"
 sfx_on_click = "sfx_metal_clink.wav"
 hint_locked = "Старый таксофон. В монетоприёмник нужна монета."
 
+[node name="obj_card_ball" type="TextureButton" parent="Walls/Wall_S"]
+visible = false
+layout_mode = 0
+offset_left = 428.0
+offset_top = 532.0
+offset_right = 516.0
+offset_bottom = 634.0
+script = ExtResource("3_hs")
+hotspot_id = "obj_card_ball"
+sfx_on_click = "sfx_card_click.wav"
+
 [node name="obj_loc1_board" type="TextureButton" parent="Walls/Wall_S"]
 layout_mode = 0
 offset_left = 1210.0
 offset_top = 170.0
 offset_right = 1710.0
-offset_bottom = 810.0
+offset_bottom = 830.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_loc1_board"
 
 [node name="obj_loc1_drain" type="TextureButton" parent="Walls/Wall_W"]
 layout_mode = 0
-offset_left = 840.0
+offset_left = 1120.0
 offset_top = 880.0
-offset_right = 1080.0
-offset_bottom = 990.0
+offset_right = 1410.0
+offset_bottom = 980.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_loc1_drain"
 state_textures = {
@@ -119,10 +119,10 @@ sfx_on_click = "sfx_metal_clink.wav"
 
 [node name="obj_loc1_sign_arrow" type="TextureButton" parent="Walls/Wall_W"]
 layout_mode = 0
-offset_left = 540.0
-offset_top = 790.0
-offset_right = 700.0
-offset_bottom = 880.0
+offset_left = 420.0
+offset_top = 855.0
+offset_right = 595.0
+offset_bottom = 945.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_loc1_sign_arrow"
 state_textures = {
@@ -132,10 +132,10 @@ sfx_on_click = "sfx_metal_clink.wav"
 
 [node name="obj_box1_street" type="TextureButton" parent="Walls/Wall_W"]
 layout_mode = 0
-offset_left = 200.0
-offset_top = 720.0
-offset_right = 390.0
-offset_bottom = 870.0
+offset_left = 680.0
+offset_top = 795.0
+offset_right = 850.0
+offset_bottom = 925.0
 script = ExtResource("3_hs")
 hotspot_id = "obj_box1_street"
 state_textures = {
